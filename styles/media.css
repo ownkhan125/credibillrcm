@@ -1,0 +1,72 @@
+/*
+  Video frame styles. Used by <VideoEmbed />.
+  A raised frame holds a pressed-in 16:9 screen; the play button is gold.
+*/
+@layer components {
+  .video-frame {
+    padding: 0.75rem;
+    border-radius: var(--radius-3xl);
+  }
+
+  .video-screen {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-2xl);
+  }
+
+  .video-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+  }
+
+  .video-poster {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+  }
+
+  .video-poster:focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: -3px;
+  }
+
+  .video-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    width: 4.5rem;
+    height: 4.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+    box-shadow: 0 10px 30px -8px color-mix(in oklch, var(--color-black) 45%, transparent);
+    transform: translate(-50%, -50%);
+    transition-property: transform, background-color;
+    transition-duration: 200ms;
+  }
+
+  .video-poster:hover .video-play {
+    background-color: var(--color-accent-hover);
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+
+  /* Tablet (sm) */
+  @media (min-width: 640px) {
+    .video-frame {
+      padding: 1rem;
+    }
+
+    .video-play {
+      width: 5.5rem;
+      height: 5.5rem;
+    }
+  }
+}

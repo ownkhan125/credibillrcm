@@ -1,0 +1,121 @@
+/*
+  Card, icon well and pill styles. Used by <Card />, <Pill /> and sections.
+  The depth itself comes from the .neu-* classes in neumorphism.css.
+*/
+@layer components {
+  .card {
+    padding: 1.5rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-3xl);
+  }
+
+  .card-interactive {
+    transition-property: box-shadow, transform;
+    transition-duration: 250ms;
+    transition-timing-function: ease-out;
+  }
+
+  .card-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      var(--neu-distance-lg) var(--neu-distance-lg) var(--neu-blur-lg) var(--color-shadow-dark),
+      calc(var(--neu-distance-lg) * -1) calc(var(--neu-distance-lg) * -1) var(--neu-blur-lg) var(--color-shadow-light);
+  }
+
+  /* Small pressed-in square that holds an icon. */
+  .icon-well {
+    display: flex;
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-2xl);
+    color: var(--color-heading-accent); /* green on light, gold on dark */
+  }
+
+  .icon-well-number {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 800;
+  }
+
+  /* Small rounded label, raised or pressed in. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.125rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+
+  .pill-icon {
+    color: var(--color-heading-accent);
+  }
+
+  /* Big serif-italic number on bento cards (services, reasons). */
+  .service-number {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--color-heading-accent);
+  }
+
+  .service-number-featured {
+    font-size: 4rem;
+  }
+
+  /* Problem card: the pressed-in "Impact" line. */
+  .problem-impact {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-xl);
+    font-size: 0.9375rem;
+    color: var(--color-foreground);
+  }
+
+  .problem-impact-label {
+    font-weight: 700;
+    color: var(--color-danger);
+  }
+
+  /* Specialty with particular depth: icon well + name. */
+  .specialty-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-radius: var(--radius-2xl);
+  }
+
+  /* EHR / software name in the systems marquee. */
+  /* EHR chip in the Systems marquee: logo mark, then the name. */
+  .system-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.75rem 0.75rem 1.25rem;
+    border-radius: 9999px;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--color-heading);
+  }
+
+  .system-chip-mark {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  /* Tablet (sm) */
+  @media (min-width: 640px) {
+    .service-number-featured {
+      font-size: 5rem;
+    }
+  }
+}

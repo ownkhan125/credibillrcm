@@ -1,0 +1,83 @@
+/*
+  Icon motion. Used by <Icon motion="..."> (components/ui/Icon.jsx).
+  - draw:  every stroke draws itself again when the parent card, link or
+           button is hovered (one run, strokes one after another).
+  - nudge: arrows slide a little to the right on link or button hover.
+  - ring:  a phone icon wiggles on link hover.
+  The scroll draw-in (data-build="icon") has its "before" look in
+  styles/animations.css. Everything here only runs with motion on.
+*/
+@keyframes icon-redraw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes icon-ring {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+
+  20% {
+    rotate: -14deg;
+  }
+
+  40% {
+    rotate: 12deg;
+  }
+
+  60% {
+    rotate: -8deg;
+  }
+
+  80% {
+    rotate: 4deg;
+  }
+}
+
+@layer components {
+  .icon {
+    flex-shrink: 0;
+  }
+
+  /* Motion allowed */
+  @media (prefers-reduced-motion: no-preference) {
+    .card:hover .icon-draw path,
+    a:hover .icon-draw path,
+    button:hover .icon-draw path {
+      animation: icon-redraw 0.8s ease-in-out var(--icon-delay, 0s) backwards;
+    }
+
+    .icon-draw path:nth-child(2) {
+      --icon-delay: 0.1s;
+    }
+
+    .icon-draw path:nth-child(3) {
+      --icon-delay: 0.2s;
+    }
+
+    .icon-draw path:nth-child(n + 4) {
+      --icon-delay: 0.3s;
+    }
+
+    .icon-nudge {
+      transition: translate 250ms ease-out;
+    }
+
+    a:hover .icon-nudge,
+    button:hover .icon-nudge {
+      translate: 0.25rem 0;
+    }
+
+    a:hover .icon-ring {
+      animation: icon-ring 0.6s ease-in-out;
+    }
+  }
+}

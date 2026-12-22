@@ -1,0 +1,161 @@
+/*
+  Header, desktop navigation and mobile menu. Used by <Header />.
+  The header is fixed and stays outside the smooth-scroll wrapper.
+  The top bar shows from lg; the full desktop nav shows from xl.
+*/
+@layer components {
+  .site-header {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 50;
+  }
+
+  .header-topbar {
+    display: none;
+    background-color: var(--color-surface);
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+  }
+
+  .header-topbar-badge {
+    padding: 0.125rem 0.625rem;
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--color-accent-foreground);
+  }
+
+  .header-topbar-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--color-foreground);
+    transition-property: color;
+    transition-duration: 200ms;
+  }
+
+  .header-topbar-link:hover {
+    color: var(--color-accent);
+  }
+
+  .header-bar {
+    background-color: var(--color-surface);
+    box-shadow: 0 var(--neu-distance-sm) var(--neu-blur) var(--color-shadow-dark);
+  }
+
+  .header-bar-inner {
+    display: flex;
+    height: 4.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .nav-link {
+    padding: 0.5rem 0.875rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-foreground);
+    transition-property: color, box-shadow;
+    transition-duration: 200ms;
+  }
+
+  .nav-link:hover {
+    color: var(--color-primary);
+  }
+
+  .nav-link:focus-visible,
+  .mobile-nav-link:focus-visible,
+  .header-topbar-link:focus-visible,
+  .menu-toggle:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+
+  .nav-link-active {
+    color: var(--color-primary);
+    box-shadow:
+      inset 2px 2px 5px var(--color-shadow-dark),
+      inset -2px -2px 5px var(--color-shadow-light);
+  }
+
+  .header-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    color: var(--color-heading);
+  }
+
+  .mobile-menu {
+    overflow: hidden;
+    background-color: var(--color-surface);
+    box-shadow: 0 var(--neu-distance) var(--neu-blur) var(--color-shadow-dark);
+  }
+
+  .mobile-nav-link {
+    display: block;
+    padding: 0.875rem 1.125rem;
+    border-radius: var(--radius-xl);
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+
+  .mobile-nav-link-active {
+    color: var(--color-primary);
+    box-shadow:
+      inset 2px 2px 5px var(--color-shadow-dark),
+      inset -2px -2px 5px var(--color-shadow-light);
+  }
+
+  /* Tablet (sm) */
+  @media (min-width: 640px) {
+    .header-cta {
+      display: inline-flex;
+    }
+  }
+
+  /* Desktop (lg) */
+  @media (min-width: 1024px) {
+    .header-topbar {
+      display: block;
+    }
+
+    .header-topbar-inner {
+      display: flex;
+      height: 2.5rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+  }
+
+  /* Wide desktop (xl) */
+  @media (min-width: 1280px) {
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .menu-toggle,
+    .mobile-menu {
+      display: none;
+    }
+  }
+}

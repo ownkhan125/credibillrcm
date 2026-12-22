@@ -1,0 +1,42 @@
+/*
+  Neumorphic surfaces: raised (pops out) and inset (pressed in).
+  Used by Card, FormField, icon wells and any block that needs depth.
+  Shadow colors are roles, so the same classes work inside .panel-inverse.
+  Never write a neumorphic box-shadow by hand; use these classes.
+*/
+@layer components {
+  .neu-raised-sm {
+    background-color: var(--color-surface);
+    box-shadow:
+      var(--neu-distance-sm) var(--neu-distance-sm) var(--neu-blur-sm) var(--color-shadow-dark),
+      calc(var(--neu-distance-sm) * -1) calc(var(--neu-distance-sm) * -1) var(--neu-blur-sm) var(--color-shadow-light);
+  }
+
+  .neu-raised {
+    background-color: var(--color-surface);
+    box-shadow:
+      var(--neu-distance) var(--neu-distance) var(--neu-blur) var(--color-shadow-dark),
+      calc(var(--neu-distance) * -1) calc(var(--neu-distance) * -1) var(--neu-blur) var(--color-shadow-light);
+  }
+
+  .neu-raised-lg {
+    background-color: var(--color-surface);
+    box-shadow:
+      var(--neu-distance-lg) var(--neu-distance-lg) var(--neu-blur-lg) var(--color-shadow-dark),
+      calc(var(--neu-distance-lg) * -1) calc(var(--neu-distance-lg) * -1) var(--neu-blur-lg) var(--color-shadow-light);
+  }
+
+  .neu-inset-sm {
+    background-color: var(--color-surface);
+    box-shadow:
+      inset var(--neu-distance-sm) var(--neu-distance-sm) var(--neu-blur-sm) var(--color-shadow-dark),
+      inset calc(var(--neu-distance-sm) * -1) calc(var(--neu-distance-sm) * -1) var(--neu-blur-sm) var(--color-shadow-light);
+  }
+
+  .neu-inset {
+    background-color: var(--color-surface);
+    box-shadow:
+      inset var(--neu-distance) var(--neu-distance) var(--neu-blur) var(--color-shadow-dark),
+      inset calc(var(--neu-distance) * -1) calc(var(--neu-distance) * -1) var(--neu-blur) var(--color-shadow-light);
+  }
+}

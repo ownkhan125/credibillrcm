@@ -1,0 +1,249 @@
+/*
+  Home hero background. Used by HeroSection with <PointerParallax />.
+  Layers, back to front:
+  1. warm and cool color wash (sunlit corner, green shade)
+  2. pinstripe wallpaper with lights that run down the stripes now and then
+  3. slanted sunlight beams from the top-right corner
+  4. large neumorphic ring like a watch: bezel ticks, faint hands at rest
+  5. ECG pulse line (the physician-founded story)
+  Each layer is bigger than the hero, so drifting never shows its edge.
+  The whole background fades out at the bottom into the next section.
+  Mobile styles first. Bigger screens are at the bottom of the file.
+*/
+@layer components {
+  .hero-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+  }
+
+  .hero-backdrop {
+    --stripe-gap: 2.5rem;
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-layer {
+    position: absolute;
+    inset: -3rem;
+  }
+
+  /* Color layers fade out before the hero ends (the layer reaches 3rem below
+     it), so the hero flows into the next section without an edge. A mask per
+     layer, not one on the whole background, keeps mouse moves cheap. */
+  .hero-fade {
+    mask-image: linear-gradient(var(--color-black) calc(100% - 10rem), transparent calc(100% - 4rem));
+  }
+
+  /* Warm light in the top-right corner, cool green shade in the bottom-left. */
+  .hero-wash {
+    background-image:
+      radial-gradient(
+        ellipse 60% 75% at 72% 0%,
+        color-mix(in oklch, var(--color-accent) 22%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 55% 60% at 0% 70%,
+        color-mix(in oklch, var(--color-primary) 12%, transparent),
+        transparent 70%
+      );
+  }
+
+  /* Pinstripe wallpaper: each stripe is a pressed-in groove (dark, then light). */
+  .hero-wall {
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent 0 calc(var(--stripe-gap) - 2px),
+      var(--color-shadow-dark) 0 calc(var(--stripe-gap) - 1px),
+      var(--color-shadow-light) 0 var(--stripe-gap)
+    );
+    opacity: 0.45;
+  }
+
+  /* Lights that run down the stripes (StripeGlints). Hidden until it moves them. */
+  .stripe-glint {
+    position: absolute;
+    top: 0;
+    left: -5px;
+    width: 10px;
+    height: 9rem;
+    background-image: radial-gradient(
+      closest-side,
+      var(--color-accent),
+      color-mix(in oklch, var(--color-accent) 35%, transparent) 45%,
+      transparent
+    );
+    opacity: 0;
+  }
+
+  .stripe-glint-green {
+    background-image: radial-gradient(
+      closest-side,
+      var(--color-primary),
+      color-mix(in oklch, var(--color-primary) 30%, transparent) 45%,
+      transparent
+    );
+  }
+
+  /* Sunlight through a window: slanted beams of different widths, fading out
+     away from the top-right corner. */
+  .hero-sun {
+    --sun: color-mix(in oklch, var(--color-accent-soft) 45%, var(--color-white));
+    --beam: color-mix(in oklch, var(--sun) 70%, transparent);
+    --beam-soft: color-mix(in oklch, var(--sun) 40%, transparent);
+    background-image: linear-gradient(
+      118deg,
+      transparent 22%,
+      var(--beam) 27%,
+      var(--beam) 38%,
+      transparent 43%,
+      transparent 47%,
+      var(--beam-soft) 49%,
+      var(--beam-soft) 53%,
+      transparent 55%,
+      transparent 60%,
+      var(--beam) 65%,
+      var(--beam) 78%,
+      transparent 83%
+    );
+    mask-image:
+      radial-gradient(ellipse 90% 110% at 80% 0%, var(--color-black) 20%, transparent 85%),
+      linear-gradient(var(--color-black) calc(100% - 10rem), transparent calc(100% - 4rem));
+    mask-composite: intersect;
+  }
+
+
+  /* --ring-band is the width of the raised bezel around the pressed-in core. */
+  .hero-ring {
+    --ring-band: 2rem;
+    position: absolute;
+    top: -7rem;
+    right: -7rem;
+    width: 16rem;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+  }
+
+  .hero-ring-core {
+    position: absolute;
+    inset: var(--ring-band);
+    border-radius: 9999px;
+  }
+
+  /* Watch bezel: hour ticks (green) and minute ticks on the raised band. */
+  .hero-ring-ticks {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background-image:
+      repeating-conic-gradient(
+        from -0.6deg,
+        color-mix(in oklch, var(--color-heading-accent) 55%, transparent) 0 1.2deg,
+        transparent 1.2deg 30deg
+      ),
+      repeating-conic-gradient(from -0.25deg, var(--color-shadow-dark) 0 0.5deg, transparent 0.5deg 6deg);
+    mask-image: radial-gradient(
+      closest-side,
+      transparent calc(100% - var(--ring-band) + 0.75rem),
+      var(--color-black) calc(100% - var(--ring-band) + 0.75rem) calc(100% - 0.75rem),
+      transparent calc(100% - 0.75rem)
+    );
+  }
+
+  /* Faint hands inside the core, resting at ten past ten. */
+  .hero-ring-hands {
+    position: absolute;
+    inset: 0;
+    opacity: 0.55;
+  }
+
+  .hero-ring-hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    width: 4px;
+    border-radius: 9999px;
+    background-color: var(--color-heading-accent);
+    translate: -50% 0;
+    transform-origin: 50% 100%;
+  }
+
+  .hero-ring-hand-hour {
+    height: 24%;
+    rotate: -55deg;
+  }
+
+  .hero-ring-hand-minute {
+    width: 3px;
+    height: 36%;
+    rotate: 60deg;
+  }
+
+  .hero-ring-hand-second {
+    width: 2px;
+    height: 40%;
+    background-color: var(--color-accent);
+    rotate: 195deg;
+  }
+
+  .hero-ring-pin {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+    translate: -50% -50%;
+  }
+
+
+  .hero-pulse {
+    position: absolute;
+    bottom: 12%;
+    left: 0;
+    width: 100%;
+    height: 7rem;
+    overflow: visible;
+  }
+
+  .hero-pulse-path {
+    fill: none;
+    stroke: var(--color-heading-accent);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+    opacity: 0.22;
+  }
+
+
+  /* Tablet (md) */
+  @media (min-width: 768px) {
+    .hero-ring {
+      top: -8rem;
+      right: -6rem;
+      --ring-band: 3.5rem;
+      width: 30rem;
+    }
+  }
+
+  /* Desktop (xl) */
+  @media (min-width: 1280px) {
+    .hero-ring {
+      --ring-band: 4.5rem;
+      width: 38rem;
+    }
+  }
+
+  /* Motion with a mouse: the layers that drift stay GPU layers, so their
+     gradients are drawn once and mouse moves only shift them. */
+  @media (prefers-reduced-motion: no-preference) and (pointer: fine) {
+    .hero-layer {
+      will-change: transform;
+    }
+  }
+}

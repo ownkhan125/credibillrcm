@@ -1,0 +1,110 @@
+/*
+  Page container, main area and footer. Used by <Container />, app/layout.js
+  and <Footer />. The container is 1600px wide at most.
+*/
+@layer components {
+  :root {
+    --header-height: 4.5rem;
+  }
+
+  .site-container {
+    width: 100%;
+    max-width: 100rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  .site-container-narrow {
+    max-width: 64rem;
+  }
+
+  .site-main {
+    padding-top: var(--header-height);
+  }
+
+  .site-logo {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .site-logo-image {
+    width: auto;
+    height: 2.25rem;
+  }
+
+  /* The top padding leaves room for the wall ledge and its shadow (wall.css). */
+  .site-footer {
+    padding-top: 5.5rem;
+    padding-bottom: 2rem;
+    background-color: var(--color-surface);
+    color: var(--color-foreground);
+  }
+
+  .footer-wordmark {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--color-heading);
+  }
+
+  .footer-wordmark-accent {
+    color: var(--color-accent);
+  }
+
+  .footer-heading {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+  }
+
+  .footer-link {
+    font-size: 0.9375rem;
+    color: var(--color-muted);
+    transition-property: color;
+    transition-duration: 200ms;
+  }
+
+  .footer-link:hover {
+    color: var(--color-accent);
+  }
+
+  .footer-link:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid var(--color-border);
+  }
+
+  /* Tablet (sm) */
+  @media (min-width: 640px) {
+    .site-container {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Desktop (lg) */
+  @media (min-width: 1024px) {
+    :root {
+      --header-height: 7rem;
+    }
+
+    .site-container {
+      padding-inline: 3rem;
+    }
+
+    .site-logo-image {
+      height: 2.5rem;
+    }
+
+    .site-footer {
+      padding-top: 7rem;
+    }
+  }
+}

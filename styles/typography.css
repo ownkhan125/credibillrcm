@@ -1,0 +1,186 @@
+/*
+  Heading and text classes. Used by SectionHeader, Text and every section.
+  Sizes follow credibillrcm.com. Mobile styles first.
+*/
+@layer components {
+  .heading-1 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    color: var(--color-heading);
+  }
+
+  .heading-2 {
+    font-size: 1.875rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    color: var(--color-heading);
+  }
+
+  .heading-3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-heading);
+  }
+
+  .heading-4 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--color-heading);
+  }
+
+  .heading-5 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--color-heading);
+  }
+
+  .heading-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--color-heading-accent);
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+  }
+
+  /* The section label on a small raised plate, held by two brass screws in
+     the theme gold (one at each end, cross slots turned differently).
+     Used by <Eyebrow />. The depth comes from .neu-raised-sm; the screws are
+     gradients only, so they look the same on light and dark panels. */
+  .eyebrow-plate {
+    position: relative;
+    width: fit-content;
+    padding: 0.625rem 2.375rem;
+    border-radius: 0.5rem;
+    line-height: 1.2;
+  }
+
+  /* Screw head: lit from the top left, darker brass at the rim, with a
+     Phillips cross (two slots, 90deg apart). */
+  .eyebrow-plate::before,
+  .eyebrow-plate::after {
+    --screw-slot-color: color-mix(in oklch, var(--color-accent) 40%, var(--color-black));
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 1px solid color-mix(in oklch, var(--color-accent) 55%, var(--color-black));
+    border-radius: 9999px;
+    background-image:
+      linear-gradient(var(--screw-slot), transparent 42%, var(--screw-slot-color) 42% 58%, transparent 58%),
+      linear-gradient(
+        calc(var(--screw-slot) + 90deg),
+        transparent 42%,
+        var(--screw-slot-color) 42% 58%,
+        transparent 58%
+      ),
+      radial-gradient(
+        circle at 32% 28%,
+        var(--color-accent-soft),
+        var(--color-accent) 55%,
+        color-mix(in oklch, var(--color-accent) 70%, var(--color-black))
+      );
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 64% 64%, 64% 64%, 100% 100%;
+    translate: 0 -50%;
+  }
+
+  .eyebrow-plate::before {
+    --screw-slot: 20deg;
+    left: 0.875rem;
+  }
+
+  .eyebrow-plate::after {
+    --screw-slot: 70deg;
+    right: 0.875rem;
+  }
+
+  .lead-text {
+    font-size: 1rem;
+    line-height: 1.625;
+    color: var(--color-foreground);
+  }
+
+  .body-text {
+    font-size: 1rem;
+    line-height: 1.625;
+    color: var(--color-muted);
+  }
+
+  .small-text {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+
+  /* Plain text link with an arrow, e.g. "See How We Work". */
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    transition-property: color;
+    transition-duration: 200ms;
+  }
+
+  .text-link:hover {
+    color: var(--color-primary-hover);
+  }
+
+  .text-link:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 4px;
+    border-radius: 0.25rem;
+  }
+
+  /* Tablet (sm) */
+  @media (min-width: 640px) {
+    .heading-1 {
+      font-size: 3rem;
+    }
+
+    .heading-2 {
+      font-size: 2.25rem;
+    }
+
+    .heading-3 {
+      font-size: 1.875rem;
+    }
+
+    .lead-text {
+      font-size: 1.25rem;
+    }
+  }
+
+  /* Desktop (lg) */
+  @media (min-width: 1024px) {
+    .heading-1 {
+      font-size: 3.75rem;
+    }
+
+    .heading-2 {
+      font-size: 3rem;
+    }
+  }
+}

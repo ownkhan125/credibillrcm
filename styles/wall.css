@@ -1,0 +1,231 @@
+/*
+  Wall trim behind every section except the hero. Used by <Panel />.
+  - Soft wall-lamp glow in the two top corners.
+  - Two pressed-in side rails (moulding) beside the content, from lg up.
+  - Now and then a gold light runs along each rail: down on the left, up on
+    the right. It only runs while its section is on screen and the page is
+    not scrolling (AmbientMotion sets data-awake and data-scrolling). Only
+    transform and opacity animate.
+  - Where the wall ends above the footer, a raised ledge (like a skirting
+    board) sticks out over the dark footer, with a light running along it.
+    Used by <Footer />.
+  Works on light and dark panels: the colors are roles.
+  Mobile styles first. Bigger screens are at the bottom of the file.
+*/
+@keyframes wall-light-run {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes ledge-light-run {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+
+  6% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  58%,
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+@layer components {
+  /* --rail-inset: the rails sit in the side padding of the 1600px container.
+     The corner glows sit 11rem down and end before the top edge, so two
+     sections never meet at a visible line. */
+  .wall-trim {
+    --rail-inset: max(1.25rem, calc((100% - 1600px) / 2 + 1.25rem));
+    --wall-glow: color-mix(in oklch, var(--color-accent) 16%, transparent);
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  /* Corner glows: two small boxes (not the whole section), so they are cheap to draw. */
+  .wall-trim::before,
+  .wall-trim::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 48rem;
+    height: 26rem;
+    background-image: radial-gradient(ellipse 24rem 15rem at 50% 11rem, var(--wall-glow), transparent 70%);
+  }
+
+  .wall-trim::before {
+    left: calc(var(--rail-inset) - 24rem);
+  }
+
+  .wall-trim::after {
+    right: calc(var(--rail-inset) - 24rem);
+  }
+
+  /* A groove: a dark column, then a light one, each fading out at both ends. */
+  .wall-rail {
+    position: absolute;
+    top: 3rem;
+    bottom: 3rem;
+    display: none;
+    width: 2px;
+    background-image:
+      linear-gradient(transparent, var(--color-shadow-dark) 12%, var(--color-shadow-dark) 88%, transparent),
+      linear-gradient(transparent, var(--color-shadow-light) 12%, var(--color-shadow-light) 88%, transparent);
+    background-position: 0 0, 1px 0;
+    background-repeat: no-repeat;
+    background-size: 1px 100%;
+  }
+
+  .wall-rail-left {
+    left: var(--rail-inset);
+  }
+
+  .wall-rail-right {
+    right: var(--rail-inset);
+  }
+
+  /* The track is as tall as the rail, so translateY(100%) runs the light
+     from the top of the rail to the bottom. */
+  .wall-light-track {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+
+  .wall-light {
+    position: absolute;
+    top: -10rem;
+    left: 50%;
+    width: 10px;
+    height: 10rem;
+    background-image: radial-gradient(
+      closest-side,
+      var(--color-accent),
+      color-mix(in oklch, var(--color-accent) 35%, transparent) 45%,
+      transparent
+    );
+    translate: -50% 0;
+  }
+
+  /* Ledge on top of the footer, in the wall color (--color-background, which
+     the dark footer does not remap). Top to bottom: a lit top edge, the
+     rounded face with one moulding groove, a darker lip. */
+  .footer-ledge {
+    --ledge-base: var(--color-background);
+    --ledge-shade: color-mix(in oklch, var(--color-background) 82%, var(--color-black));
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 1.75rem;
+    background-image: linear-gradient(
+      var(--color-white) 0 2px,
+      var(--ledge-base) 2px 48%,
+      var(--ledge-shade) 48% calc(48% + 1px),
+      var(--color-white) calc(48% + 1px) calc(48% + 2px),
+      var(--ledge-base) calc(48% + 2px) 72%,
+      var(--ledge-shade) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* The shadow the ledge casts on the dark footer below it. */
+  .footer-ledge::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    height: 2.5rem;
+    background-image: linear-gradient(color-mix(in oklch, var(--color-black) 55%, transparent), transparent);
+  }
+
+  /* Runs the light along the groove, from left to right. */
+  .ledge-light-track {
+    position: absolute;
+    top: 48%;
+    right: 0;
+    left: 0;
+    height: 2px;
+    opacity: 0;
+  }
+
+  .ledge-light {
+    position: absolute;
+    top: 50%;
+    left: -14rem;
+    width: 14rem;
+    height: 6px;
+    background-image: radial-gradient(
+      closest-side,
+      var(--color-accent),
+      color-mix(in oklch, var(--color-accent) 35%, transparent) 45%,
+      transparent
+    );
+    translate: 0 -50%;
+  }
+
+  /* Desktop (lg) */
+  @media (min-width: 1024px) {
+    .wall-rail {
+      display: block;
+    }
+
+    .footer-ledge {
+      height: 2.25rem;
+    }
+  }
+
+  /* Motion allowed: the lights run, paused until AmbientMotion wakes them. */
+  @media (prefers-reduced-motion: no-preference) {
+    .wall-light-track {
+      animation: wall-light-run 12s linear infinite paused;
+    }
+
+    .ledge-light-track {
+      animation: ledge-light-run 10s linear infinite paused;
+    }
+
+    .wall-rail-right .wall-light-track {
+      animation-duration: 15s;
+      animation-direction: reverse;
+      animation-delay: -6s;
+    }
+
+    [data-awake] .wall-light-track,
+    [data-awake] .ledge-light-track {
+      animation-play-state: running;
+    }
+
+    [data-scrolling] .wall-light-track,
+    [data-scrolling] .ledge-light-track {
+      animation-play-state: paused;
+    }
+  }
+}

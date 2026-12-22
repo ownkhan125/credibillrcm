@@ -1,0 +1,109 @@
+/*
+  Button styles. Used by <Button />.
+  Filled buttons sit on the surface with a soft neumorphic shadow,
+  lift on hover and press in (inset) when clicked.
+  Each variant sets --btn-bg; the pressed shadow is mixed from it.
+*/
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.75rem;
+    border: 1.5px solid transparent;
+    border-radius: 9999px;
+    background-color: var(--btn-bg);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow:
+      var(--neu-distance-sm) var(--neu-distance-sm) var(--neu-blur-sm) var(--color-shadow-dark),
+      calc(var(--neu-distance-sm) * -1) calc(var(--neu-distance-sm) * -1) var(--neu-blur-sm) var(--color-shadow-light);
+    transition-property: background-color, color, border-color, box-shadow, transform;
+    transition-duration: 200ms;
+    transition-timing-function: ease-out;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      var(--neu-distance) var(--neu-distance) var(--neu-blur) var(--color-shadow-dark),
+      calc(var(--neu-distance) * -1) calc(var(--neu-distance) * -1) var(--neu-blur) var(--color-shadow-light);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+    box-shadow:
+      inset 3px 3px 6px color-mix(in oklch, var(--btn-bg), var(--color-black) 30%),
+      inset -3px -3px 6px color-mix(in oklch, var(--btn-bg), var(--color-white) 20%);
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn-primary {
+    --btn-bg: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+
+  .btn-primary:hover {
+    --btn-bg: var(--color-primary-hover);
+  }
+
+  .btn-accent {
+    --btn-bg: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  .btn-accent:hover {
+    --btn-bg: var(--color-accent-hover);
+  }
+
+  .btn-outline {
+    --btn-bg: var(--color-surface);
+    border-color: color-mix(in oklch, var(--color-primary) 30%, transparent);
+    color: var(--color-primary);
+  }
+
+  .btn-outline:hover {
+    --btn-bg: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+
+  /* For dark sections: light button on the dark surface. */
+  .btn-inverse {
+    --btn-bg: var(--color-inverse-foreground);
+    color: var(--color-inverse);
+  }
+
+  .btn-inverse:hover {
+    --btn-bg: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  .btn-sm {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.75rem;
+  }
+
+  /* Tablet (sm) */
+  @media (min-width: 640px) {
+    .btn-sm {
+      font-size: 0.875rem;
+    }
+  }
+}

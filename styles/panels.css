@@ -1,0 +1,51 @@
+/*
+  Section panels and section header. Used by <Panel /> and <SectionHeader />.
+  .panel-inverse is the dark neumorphic tone: it remaps the color roles and
+  the shadow colors, so every class inside works on dark without extra props.
+*/
+@layer components {
+  /* Positioned and isolated, so the wall trim (z-index -1) sits behind the
+     content but above the panel background. */
+  .panel {
+    position: relative;
+    isolation: isolate;
+    padding-block: 5rem;
+    background-color: var(--color-surface);
+    color: var(--color-foreground);
+  }
+
+  .panel-inverse {
+    --color-surface: var(--color-inverse);
+    --color-surface-muted: var(--color-brand-900);
+    --color-border: var(--color-inverse-border);
+    --color-border-subtle: var(--color-brand-900);
+    --color-heading: var(--color-inverse-foreground);
+    --color-heading-accent: var(--color-accent);
+    --color-foreground: var(--color-inverse-foreground);
+    --color-muted: var(--color-inverse-muted);
+    --color-accent-text: var(--color-accent);
+    --color-ring: var(--color-accent);
+    --color-shadow-dark: color-mix(in oklch, var(--color-black) 70%, transparent);
+    --color-shadow-light: color-mix(in oklch, var(--color-brand-700) 55%, transparent);
+  }
+
+  .section-header {
+    display: flex;
+    max-width: 48rem;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .section-header-center {
+    margin-inline: auto;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Desktop (lg) */
+  @media (min-width: 1024px) {
+    .panel {
+      padding-block: 6rem;
+    }
+  }
+}

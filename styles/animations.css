@@ -1,0 +1,141 @@
+/*
+  Animation "before" looks and helpers. Used by SectionEntrance,
+  BuildOnScroll and Marquee (components/animations/).
+  Every hidden "before" look sits inside prefers-reduced-motion: no-preference,
+  so visitors who turn motion off always get the finished page.
+*/
+@layer components {
+  /* Paint: clipped sideways so its cover can slide off to the right. The cover
+     reaches 2px past the top and bottom, so no hairline shows at the edges. */
+  .entrance-paint {
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+  }
+
+  /* Page-colored cover with a brush edge on its left side (mask from
+     public/images/effects/brush-edge.svg). Hidden unless motion is allowed. */
+  .paint-cover {
+    display: none;
+  }
+
+  .entrance-rise {
+    transform-origin: 50% 0;
+  }
+
+  /* Marquee: two copies of the content slide left forever. */
+  .marquee {
+    overflow: hidden;
+    padding-block: 1.25rem;
+    mask-image: linear-gradient(90deg, transparent, var(--color-black) 8%, var(--color-black) 92%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-slide 40s linear infinite;
+  }
+
+  .marquee.is-paused .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .marquee-group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 1.5rem;
+    padding-inline-end: 1.5rem;
+  }
+
+  @keyframes marquee-slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Reduced motion: no slide, one wrapping row. */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      mask-image: none;
+    }
+
+    .marquee-track {
+      width: auto;
+      animation: none;
+    }
+
+    .marquee-group {
+      flex-wrap: wrap;
+      justify-content: center;
+      padding-inline-end: 0;
+    }
+
+    .marquee-group[aria-hidden="true"] {
+      display: none;
+    }
+  }
+
+  /* "Before" looks: only when motion is allowed. */
+  @media (prefers-reduced-motion: no-preference) {
+    /* Each section is its own GPU layer: its neumorphic shadows are drawn once,
+       then smooth scroll only moves layers (no repaint while scrolling). */
+    .entrance {
+      will-change: transform;
+    }
+
+    .paint-cover {
+      position: absolute;
+      z-index: 2;
+      inset-block: -2px;
+      left: -4rem;
+      display: block;
+      width: calc(100% + 4rem);
+      background-color: var(--color-background);
+      mask-image: url("/images/effects/brush-edge.svg"), linear-gradient(var(--color-black), var(--color-black));
+      mask-position: 0 0, 100% 0;
+      mask-repeat: repeat-y, no-repeat;
+      mask-size: 4rem 20rem, calc(100% - 4rem + 1px) 100%;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .entrance-rise {
+      transform: translateY(64px) scale(0.96);
+    }
+
+    .build-root [data-build="text"] {
+      clip-path: inset(0 100% 0 0);
+    }
+
+    .build-root [data-build="card"]:not([data-built]) {
+      opacity: 0;
+      transform: translateY(32px);
+    }
+
+    .build-root [data-build="line"]:not([data-built]) {
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+    }
+
+    .build-root [data-build="draw"]:not([data-built]) {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+
+    .build-root [data-build="icon"]:not([data-built]) path {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+
+    .build-root [data-build="fill"]:not([data-built]) {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .build-root [data-build="pop"]:not([data-built]) {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+}

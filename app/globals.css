@@ -1,0 +1,20 @@
+/* app/globals.css: the ONLY CSS file imported in the app. */
+@import "tailwindcss";
+
+@import "../styles/theme.css";
+@import "../styles/base.css";
+@import "../styles/neumorphism.css";
+@import "../styles/typography.css";
+@import "../styles/buttons.css";
+@import "../styles/layout.css";
+@import "../styles/navigation.css";
+@import "../styles/panels.css";
+@import "../styles/cards.css";
+@import "../styles/icons.css";
+@import "../styles/accordion.css";
+@import "../styles/media.css";
+@import "../styles/hero.css";
+@import "../styles/process.css";
+@import "../styles/wall.css";
+@import "../styles/forms.css";
+@import "../styles/animations.css";

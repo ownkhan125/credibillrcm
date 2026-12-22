@@ -1,0 +1,133 @@
+/*
+  Theme: fonts, colors, radius, shadows for the whole website.
+  1. PALETTE – raw brand colors, 50..950. Change ONLY these to rebrand.
+  2. ROLES   – what a color is for. Components use ONLY these.
+  3. NEUMORPHISM – shadow colors and distances for raised / pressed surfaces.
+  Every @theme token becomes a Tailwind class: --color-primary -> bg-primary
+
+  Palette values come from credibillrcm.com: deep green brand (hue 165),
+  gold accent (hue 78), green-tinted neutrals.
+
+  Neumorphism: the page and the cards share ONE base color (--color-surface).
+  Depth comes only from two shadows: a dark one bottom-right and a light one
+  top-left. Dark sections (.panel-inverse) remap the same roles, so every
+  neumorphic class works on light and dark without extra props.
+*/
+
+/* FONTS – loaded with next/font in app/layout.js */
+@theme inline {
+  --font-sans: var(--font-body);         /* Inter */
+  --font-display: var(--font-heading);   /* Plus Jakarta Sans */
+  --font-serif: var(--font-accent);      /* Newsreader, italic accent words */
+}
+
+/* 1. PALETTE */
+@theme static {
+  --color-*: initial; /* turn off Tailwind's default colors */
+  --color-white: #fff;
+  --color-black: #000;
+
+  /* Brand: deep green. 700 = the site's main brand color. */
+  --color-brand-50: oklch(97% 0.015 165);
+  --color-brand-100: oklch(94% 0.025 165);
+  --color-brand-200: oklch(88% 0.04 165);
+  --color-brand-300: oklch(78% 0.06 165);
+  --color-brand-400: oklch(66% 0.075 165);
+  --color-brand-500: oklch(58% 0.08 165);
+  --color-brand-600: oklch(50% 0.08 165);
+  --color-brand-700: oklch(42% 0.08 165);
+  --color-brand-800: oklch(33% 0.065 166);
+  --color-brand-900: oklch(24% 0.05 168);
+  --color-brand-950: oklch(22% 0.04 168);
+
+  /* Accent: gold. 400 = the site's accent color. */
+  --color-accent-50: oklch(98% 0.03 85);
+  --color-accent-100: oklch(95% 0.06 85);
+  --color-accent-200: oklch(91% 0.1 82);
+  --color-accent-300: oklch(85% 0.14 80);
+  --color-accent-400: oklch(78% 0.16 78);
+  --color-accent-500: oklch(72% 0.16 72);
+  --color-accent-600: oklch(64% 0.15 65);
+  --color-accent-700: oklch(52% 0.13 60);
+  --color-accent-800: oklch(40% 0.1 60);
+  --color-accent-900: oklch(30% 0.08 62);
+  --color-accent-950: oklch(22% 0.06 65);
+
+  /* Neutral: green-tinted greys. 200 = the neumorphic base surface. */
+  --color-neutral-50: oklch(99% 0.003 160);
+  --color-neutral-100: oklch(96% 0.008 165);
+  --color-neutral-200: oklch(92% 0.01 165);
+  --color-neutral-300: oklch(86% 0.012 165);
+  --color-neutral-400: oklch(70% 0.015 165);
+  --color-neutral-500: oklch(56% 0.02 165);
+  --color-neutral-600: oklch(48% 0.02 165);
+  --color-neutral-700: oklch(38% 0.02 168);
+  --color-neutral-800: oklch(30% 0.02 170);
+  --color-neutral-900: oklch(24% 0.02 170);
+  --color-neutral-950: oklch(18% 0.015 170);
+
+  /* Red: errors only. 600 = the site's value; 700 keeps error text readable on the base surface. */
+  --color-red-600: oklch(58% 0.22 27);
+  --color-red-700: oklch(50% 0.2 27);
+}
+
+/* 2. ROLES – each points to a palette color */
+@theme static {
+  /* Page and cards share one color: that is what makes neumorphism work. */
+  --color-background: var(--color-neutral-200);
+  --color-surface: var(--color-neutral-200);
+  --color-surface-muted: var(--color-neutral-300);
+
+  --color-border: var(--color-neutral-300);
+  --color-border-subtle: var(--color-neutral-100);
+
+  --color-heading: var(--color-neutral-900);
+  --color-heading-accent: var(--color-brand-700);
+  --color-foreground: var(--color-neutral-900);
+  --color-muted: var(--color-neutral-600);
+
+  --color-primary: var(--color-brand-700);
+  --color-primary-hover: var(--color-brand-800);
+  --color-primary-foreground: var(--color-white);
+
+  /* Gold is too light for text on the light surface; use accent-text there. */
+  --color-accent: var(--color-accent-400);
+  --color-accent-hover: var(--color-accent-500);
+  --color-accent-foreground: var(--color-accent-950);
+  --color-accent-soft: var(--color-accent-100);
+  --color-accent-text: var(--color-accent-700);
+
+  --color-inverse: var(--color-brand-950);
+  --color-inverse-foreground: var(--color-white);
+  --color-inverse-muted: var(--color-brand-200);
+  --color-inverse-border: var(--color-brand-800);
+
+  --color-ring: var(--color-brand-700);
+
+  --color-danger: var(--color-red-700);
+  --color-danger-foreground: var(--color-white);
+}
+
+/* RADIUS */
+@theme static {
+  --radius-xl: 0.875rem; /* the site's base radius */
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+}
+
+/*
+  3. NEUMORPHISM
+  Shadow colors are roles: .panel-inverse remaps them for dark sections.
+  Distances and blurs are shared by every neumorphic class in styles/neumorphism.css.
+*/
+:root {
+  --color-shadow-dark: color-mix(in oklch, var(--color-neutral-400) 70%, transparent);
+  --color-shadow-light: color-mix(in oklch, var(--color-white) 85%, transparent);
+
+  --neu-distance-sm: 3px;
+  --neu-blur-sm: 6px;
+  --neu-distance: 6px;
+  --neu-blur: 14px;
+  --neu-distance-lg: 12px;
+  --neu-blur-lg: 28px;
+}

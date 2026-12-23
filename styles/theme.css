@@ -17,8 +17,7 @@
 /* FONTS – loaded with next/font in app/layout.js */
 @theme inline {
   --font-sans: var(--font-body);         /* Inter */
-  --font-display: var(--font-heading);   /* Plus Jakarta Sans */
-  --font-serif: var(--font-accent);      /* Newsreader, italic accent words */
+  --font-display: var(--font-heading);   /* Sora: every heading, one family */
 }
 
 /* 1. PALETTE */

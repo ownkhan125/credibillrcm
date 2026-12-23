@@ -17,9 +17,9 @@ Taken from the live site credibillrcm.com. The values themselves live only in `s
 | Neutrals | green-tinted greys; `neutral-200` ≈ `#dfe7e3` is the neumorphic base → roles `background` and `surface` |
 | Text in gold | `accent-700` → role `accent-text` (plain gold `accent` is only for fills) |
 | Errors | `red-700` → role `danger` (the site's `red-600` is too light for text on the base) |
-| Heading font | Plus Jakarta Sans (`font-display`) |
+| Heading font | Sora (`font-display`): every heading, big numbers and the wordmark. One family for the whole heading. |
 | Body font | Inter (`font-sans`) |
-| Accent words in headings and quotes | Newsreader italic (`font-serif`) |
+| Focus words in headings | Same Sora font, only the theme color (`.heading-accent`: green on light, gold on dark) |
 
 Fonts are loaded with `next/font` in `app/layout.js`.
 
@@ -462,7 +462,7 @@ All design values live in **one file**: `styles/theme.css`. Every token automati
 | `.heading-2` | Section title | `<SectionHeader title=...>` |
 | `.heading-3`, `.heading-4` | Titles inside text pages, small block titles | `<h3 className="heading-4">` |
 | `.heading-5` | Card or question title | cards, accordion |
-| `.heading-accent` | Softer words at the end of a heading | `<span>` inside a heading |
+| `.heading-accent` | Focus words in a heading: same font, theme color only | `<span>` inside a heading |
 | `.eyebrow` | Small label above a heading | `SectionHeader` |
 | `.lead-text`, `.body-text`, `.small-text` | Intro, normal and small paragraphs | `<Text size="lg \| base \| sm">` |
 | `.btn` + `.btn-primary \| -accent \| -outline \| -inverse` + `.btn-sm` | Button base, variant, size | `<Button>` |

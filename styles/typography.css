@@ -3,6 +3,15 @@
   Sizes follow credibillrcm.com. Mobile styles first.
 */
 @layer components {
+  /* Every heading style uses the heading font (Sora), whatever tag it is on. */
+  .heading-1,
+  .heading-2,
+  .heading-3,
+  .heading-4,
+  .heading-5 {
+    font-family: var(--font-display);
+  }
+
   .heading-1 {
     font-size: 2.25rem;
     font-weight: 800;
@@ -42,10 +51,9 @@
     color: var(--color-heading);
   }
 
+  /* Focus words in a heading: same font and weight, only the theme color
+     (green on light panels, gold on dark). */
   .heading-accent {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
     color: var(--color-heading-accent);
   }
 

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/cn";
+import { watchScrolling } from "@/lib/watchScrolling";
 
 /*
   Endless horizontal strip (styles/animations.css). The children are shown
@@ -10,8 +11,6 @@ import { cn } from "@/lib/cn";
 
   Usage: <Marquee><span>One</span><span>Two</span></Marquee>
 */
-const SCROLL_IDLE_MS = 150;
-
 export default function Marquee({ className, children }) {
   const root = useRef(null);
 
@@ -19,7 +18,6 @@ export default function Marquee({ className, children }) {
     const el = root.current;
     let visible = false;
     let scrolling = false;
-    let scrollTimer;
 
     const update = () => el.classList.toggle("is-paused", !visible || scrolling);
 
@@ -29,21 +27,14 @@ export default function Marquee({ className, children }) {
     });
     observer.observe(el);
 
-    const onScroll = () => {
-      scrolling = true;
+    const stopWatching = watchScrolling((now) => {
+      scrolling = now;
       update();
-      window.clearTimeout(scrollTimer);
-      scrollTimer = window.setTimeout(() => {
-        scrolling = false;
-        update();
-      }, SCROLL_IDLE_MS);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
+    });
 
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.clearTimeout(scrollTimer);
+      stopWatching();
     };
   }, []);
 

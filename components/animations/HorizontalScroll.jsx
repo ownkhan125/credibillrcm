@@ -77,7 +77,17 @@ export default function HorizontalScroll({ className, children }) {
         });
       });
 
-      return () => rootEl.querySelectorAll(".is-lit").forEach((el) => el.classList.remove("is-lit"));
+      // A keyboard user tabbing into the wall (the intro button) is taken to
+      // the start of the pan, where that part is on screen.
+      const onFocus = (event) => {
+        if (track.contains(event.target)) window.scrollTo(0, pan.scrollTrigger.start);
+      };
+      rootEl.addEventListener("focusin", onFocus);
+
+      return () => {
+        rootEl.removeEventListener("focusin", onFocus);
+        rootEl.querySelectorAll(".is-lit").forEach((el) => el.classList.remove("is-lit"));
+      };
     });
   }, { scope: root });
 

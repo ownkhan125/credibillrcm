@@ -167,17 +167,25 @@ function buildSpotlight(el, priority, cleanups) {
   });
 }
 
-// Parts that enter in the same frame start one after another.
+// Parts that enter in the same frame start one after another. cancel()
+// drops the starts still waiting, so nothing plays after a cleanup.
 function createStarter() {
   let queue = [];
-  return (play) => {
+  let cancelled = false;
+  const calls = [];
+  const start = (play) => {
     queue.push(play);
     if (queue.length > 1) return;
     requestAnimationFrame(() => {
-      queue.forEach((start, index) => gsap.delayedCall(index * STAGGER, start));
+      if (!cancelled) queue.forEach((next, index) => calls.push(gsap.delayedCall(index * STAGGER, next)));
       queue = [];
     });
   };
+  start.cancel = () => {
+    cancelled = true;
+    calls.forEach((call) => call.kill());
+  };
+  return start;
 }
 
 function whenFontsReady(callback) {
@@ -235,6 +243,7 @@ export default function BuildOnScroll({ priority = false, className, children })
       });
       return () => {
         cancel();
+        start.cancel();
         cleanups.forEach((cleanup) => cleanup());
       };
     });

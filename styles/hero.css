@@ -116,7 +116,6 @@
     mask-composite: intersect;
   }
 
-
   /* --ring-band is the width of the raised bezel around the pressed-in core. */
   .hero-ring {
     --ring-band: 2rem;
@@ -201,7 +200,6 @@
     translate: -50% -50%;
   }
 
-
   .hero-pulse {
     position: absolute;
     bottom: 12%;
@@ -219,7 +217,6 @@
     stroke-width: 2;
     opacity: 0.22;
   }
-
 
   /* Desktop (lg): the big ring only where it stays clear of the text. */
   @media (min-width: 1024px) {

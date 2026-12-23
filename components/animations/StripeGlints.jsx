@@ -1,6 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { watchScrolling } from "@/lib/watchScrolling";
 
 /*
   Soft lights that run down the pinstripes of a wall now and then
@@ -23,7 +24,6 @@ const RUN_LENGTH = 0.45;
 const WAIT_MIN = 1.2;
 const WAIT_MAX = 3;
 const FIRST_WAIT = 1.5;
-const SCROLL_IDLE_MS = 150;
 
 function remToPx(value) {
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
@@ -80,7 +80,6 @@ export default function StripeGlints({ className, ...props }) {
 
       let visible = false;
       let scrolling = false;
-      let scrollTimer;
       const playing = () => visible && !scrolling;
       const update = () => {
         const play = playing();
@@ -95,22 +94,15 @@ export default function StripeGlints({ className, ...props }) {
       });
       observer.observe(el);
 
-      const onScroll = () => {
-        scrolling = true;
+      const stopWatching = watchScrolling((now) => {
+        scrolling = now;
         update();
-        window.clearTimeout(scrollTimer);
-        scrollTimer = window.setTimeout(() => {
-          scrolling = false;
-          update();
-        }, SCROLL_IDLE_MS);
-      };
-      window.addEventListener("scroll", onScroll, { passive: true });
+      });
 
       return () => {
         observer.disconnect();
         resizeObserver.disconnect();
-        window.removeEventListener("scroll", onScroll);
-        window.clearTimeout(scrollTimer);
+        stopWatching();
         running.forEach((run) => run.kill());
         next.kill();
         gsap.set(glints, { clearProps: "transform,opacity" });

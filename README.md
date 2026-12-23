@@ -603,7 +603,7 @@ An element with `data-build` must be inside the wrapper, otherwise it stays hidd
 | `BuildOnScroll` | Builds the `data-build` children. `priority` prepares it as soon as fonts are ready (first screen); otherwise it waits for `whenIdle()`. |
 | `PointerParallax` | Decorative background layers that drift with the mouse: `data-depth="24"` moves a layer up to 24px. Only with a mouse and motion on, only while on screen. |
 | `StripeGlints` | Soft gold and green lights that run down the pinstripes now and then; pauses off screen and while scrolling. |
-| `AmbientMotion` | Placed once in `app/layout.js`. Marks sections on screen (`data-awake`) and the page while scrolling (`data-scrolling`), so the endless CSS lights of the wall trim only run when they are seen and never during scrolling. |
+| `AmbientMotion` | Placed once in `app/layout.js`. Marks sections on screen (`data-awake`) and the page while scrolling (`data-scrolling`), so the endless CSS lights of the wall trim only run when they are seen and never during scrolling. The flag stays on until the smooth-scroll glide ends; `Marquee` and `StripeGlints` read it through `lib/watchScrolling.js`. |
 | `HorizontalScroll` | Services camera pan (desktop only; phones and tablets get compact cards): pins the section below the header and slides one wide wall to the left, so the view turns to the right, then the normal scroll goes on. The wall is clipped, so the page never scrolls sideways. Items reveal their icon and text as the camera reaches them, then their number turns gold (`data-hscroll-track`, `data-hscroll-item`, `data-reveal`). |
 | `Marquee` | Endless row (EHR systems); pauses off screen and while scrolling. |
 

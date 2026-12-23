@@ -134,6 +134,7 @@ Keep this table up to date whenever files move.
 | Neumorphic depth (raised / inset) | `styles/neumorphism.css`; shadow colors and distances in `styles/theme.css` |
 | Dark section colors and shadows | `.panel-inverse` in `styles/panels.css` |
 | Card, icon well, bento card parts | `styles/cards.css` |
+| Services camera pan (order, text, icons) | text in `components/sections/home/ServicesSection.jsx`; card in `ServiceCard.jsx`; look in `styles/hscroll.css`; motion in `components/animations/HorizontalScroll.jsx` |
 | "How we work" clock (step text, dial look) | text in `components/sections/home/ProcessSection.jsx`; clock in `components/sections/home/process/ProcessClock.jsx`; look in `styles/process.css` |
 | Page width (1600px) and side padding | `.site-container` in `styles/layout.css` |
 | FAQ accordion look | `styles/accordion.css` |
@@ -235,7 +236,7 @@ export default function Button({ href, variant = "primary", size = "md", classNa
 | --- | --- |
 | `Container` | Page width (max 1600px) + side padding (`size="default \| narrow"`). |
 | `Panel` (or `Section`) | Root of every page section. `tone="light \| inverse"` sets the background and remaps the color roles. Light panels rise into place on scroll, inverse panels are painted in left to right (`entrance` overrides it). Wraps its content in `BuildOnScroll`. Draws the wall trim behind it (`trim`, on by default). |
-| `SectionHeader` | Eyebrow + title + intro text of a section, passed as props. |
+| `SectionHeader` | Eyebrow + title + intro text of a section, passed as props. `plainTitle` turns off the spotlight on the title (used by Services). |
 | `Eyebrow` | Section label on a small raised plate held by two brass screws (`.eyebrow-plate` in `styles/typography.css`). Used by `SectionHeader`. |
 | `Text` | Paragraph with `size="lg \| base \| sm"` mapped to text classes. |
 | `Button` | Link or button with `variant` and `size`. |
@@ -317,6 +318,7 @@ export default function Button({ href, variant = "primary", size = "md", classNa
 | `neumorphism.css` | Raised and inset neumorphic surfaces |
 | `cards.css` | Card, icon well, bento card parts (numbers, chips) |
 | `wall.css` | Wall trim of every section (side rails with running lights, corner glow) and the ledge above the footer |
+| `hscroll.css` | Services: compact cards on phones and tablets; on desktop the camera pan with the frame (screwed rails, viewfinder corners), the wide wall (pinstripes, lamp glow), intro with the claim route, cards hung two high in straight rows (a grid with reduced motion) |
 | `process.css` | "How we work" clock: dial, step numbers, hand, step cards |
 | `typography.css` | Heading and text classes |
 | `buttons.css` | Button base + variants + sizes |
@@ -583,10 +585,10 @@ A wrapper (for example `<BuildOnScroll>`) animates its children that carry a `da
 | `data-build` | What happens |
 | --- | --- |
 | `card` | The card fades in and rises into place; cards that enter together build left to right |
-| `line` | A line is drawn from left to right (`scaleX`) |
 | `draw` | An SVG path with `pathLength="1"` draws its own stroke |
 | `fill` | Small parts (icons, buttons, rows) slide in |
-| `text` | Text is revealed line by line from behind a mask |
+| `text` | Text is revealed line by line from behind a mask (paragraphs) |
+| `spotlight` | Headings: each line starts dim, a soft gold light sweeps across it left to right and lights it up. Follows the scroll both ways (the hero heading plays once on load) |
 | `icon` | An `<Icon>` draws its strokes one after another |
 | `pop` | Numbers pop up at the end |
 
@@ -602,6 +604,7 @@ An element with `data-build` must be inside the wrapper, otherwise it stays hidd
 | `PointerParallax` | Decorative background layers that drift with the mouse: `data-depth="24"` moves a layer up to 24px. Only with a mouse and motion on, only while on screen. |
 | `StripeGlints` | Soft gold and green lights that run down the pinstripes now and then; pauses off screen and while scrolling. |
 | `AmbientMotion` | Placed once in `app/layout.js`. Marks sections on screen (`data-awake`) and the page while scrolling (`data-scrolling`), so the endless CSS lights of the wall trim only run when they are seen and never during scrolling. |
+| `HorizontalScroll` | Services camera pan (desktop only; phones and tablets get compact cards): pins the section below the header and slides one wide wall to the left, so the view turns to the right, then the normal scroll goes on. The wall is clipped, so the page never scrolls sideways. Items reveal their icon and text as the camera reaches them, then their number turns gold (`data-hscroll-track`, `data-hscroll-item`, `data-reveal`). |
 | `Marquee` | Endless row (EHR systems); pauses off screen and while scrolling. |
 
 **Timing: start early, finish fast**
@@ -609,7 +612,7 @@ An element with `data-build` must be inside the wrapper, otherwise it stays hidd
 - Reveals start when an element enters the screen (`"top 95%"` or `"top bottom"`).
 - Each step takes 0.4–0.5s; staggers are 0.05s or less.
 - A part jumps to its finished look when its top passes `"top 70%"`, so a fast scroller never sees half-built text.
-- Scrubbed effects use `scrub: true` and end by `"top 60%"`.
+- Scrubbed effects use `scrub: true` and end by `"top 60%"`. One exception: the services section (`HorizontalScroll`) is pinned and its camera pan and card reveals follow the scroll for the whole pin.
 - Each card builds on its own when it scrolls into view (a grid builds row by row).
 - Scroll first: content is shown by scrolling, not by clicks (no tabs, no sliders). One exception, asked for by the client: the "How we work" clock on the home page works as tabs (step numbers on the dial, Previous / Next, arrow keys). It uses CSS transitions, not GSAP or Motion.
 
@@ -617,7 +620,7 @@ An element with `data-build` must be inside the wrapper, otherwise it stays hidd
 
 - The header is fixed and stays outside the smooth-scroll wrapper. Pins start below it using `getHeaderHeight()`.
 - ScrollSmoother moves the page with transforms, so CSS `position: sticky` does not work. Anything that must stay on screen is a ScrollTrigger pin.
-- A pinned element gets its own GPU layer while pinned (a class such as `.is-pinned` set from ScrollTrigger defaults in `lib/gsap.js`).
+- A pinned element is its own GPU layer (`will-change: transform` in its CSS, for example `.hscroll` in `styles/hscroll.css`).
 - Slow preparation work (text splitting, building timelines) runs when the browser is idle after the first screen has loaded (a `lib/whenIdle.js` helper), so scrolling only plays animations.
 - Do not style sections with `.panel + .panel` or `:first-child`: pinned elements are wrapped in a pin spacer.
 

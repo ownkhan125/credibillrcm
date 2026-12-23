@@ -12,7 +12,7 @@ export default function StorySection() {
         <Card className="flex flex-col justify-between gap-10 sm:p-10 lg:col-span-5" data-build="card">
           <div>
             <Eyebrow data-build="fill">Why Credibill exists</Eyebrow>
-            <h2 className="heading-2 mt-4" data-build="text">
+            <h2 className="heading-2 mt-4" data-build="spotlight">
               This started <span className="heading-accent">at home.</span>
             </h2>
           </div>

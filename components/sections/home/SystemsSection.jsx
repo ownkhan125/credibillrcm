@@ -11,7 +11,7 @@ export default function SystemsSection() {
       <Container>
         <Card variant="inset" className="flex flex-col gap-10 sm:p-12" data-build="card">
           <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
-            <h2 className="heading-2" data-build="text">
+            <h2 className="heading-2" data-build="spotlight">
               We work inside the <span className="heading-accent">systems you already use.</span>
             </h2>
             <Text size="lg" data-build="text">

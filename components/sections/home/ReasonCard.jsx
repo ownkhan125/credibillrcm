@@ -18,7 +18,7 @@ export default function ReasonCard({ number, icon, title, text, className }) {
         <span className="service-number service-number-featured" data-build="pop">{number}</span>
       </div>
       <div>
-        <h3 className="heading-3" data-build="text">{title}</h3>
+        <h3 className="heading-3" data-build="spotlight">{title}</h3>
         <Text size="lg" className="mt-3 max-w-xl" data-build="text">{text}</Text>
       </div>
     </Card>

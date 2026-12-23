@@ -1,0 +1,302 @@
+/*
+  Services as a camera pan. Used by ServicesSection, ServiceCard and
+  <HorizontalScroll> (components/animations/HorizontalScroll.jsx).
+  - Phones and tablets: the intro, then a short list of compact cards (icon
+    on the left, number, title and text on the right), so every service
+    reads with little scrolling.
+  - Desktop (lg) with reduced motion: the intro, then a grid of four.
+  - Desktop (lg) with motion: the section pins and one wide wall (intro, then the services
+    hung on it two high, in straight rows) slides left behind a fixed window, so it feels
+    like the camera turns to the right. The window clips the wall, so the
+    page never scrolls sideways. The wall has its own pinstripes and a lamp
+    glow every screen, so the move reads as a camera pan.
+  The window is framed: a raised rail held by brass screws above and below
+  it (screws in styles/typography.css), and gold viewfinder corners. The
+  frame stands still while the wall pans inside it. On wide screens the
+  intro shows the route of the claim next to the heading.
+  A card is lit (.is-lit) once it is fully on screen: its number turns gold.
+  Mobile styles first. Bigger screens are at the bottom of the file.
+*/
+@layer components {
+  /* Where the page content starts: the left edge of .site-container. */
+  .hscroll {
+    --hscroll-edge: max(1rem, calc((100vw - 100rem) / 2 + 1rem));
+    --hscroll-gap: 1rem;
+  }
+
+  .hscroll-viewport {
+    padding-inline: var(--hscroll-edge);
+  }
+
+  .hscroll-gallery {
+    display: grid;
+    gap: var(--hscroll-gap);
+    margin-top: 2rem;
+  }
+
+  /* Frame and route only show with the desktop pan (bottom of the file). */
+  .hscroll-rail,
+  .hscroll-corners,
+  .hscroll-route {
+    display: none;
+  }
+
+  .hscroll-route-list {
+    margin-top: 1rem;
+  }
+
+  .hscroll-route-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--color-border-subtle);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+
+  .hscroll-route-item .icon {
+    flex-shrink: 0;
+    color: var(--color-accent-text);
+  }
+
+  .hscroll-route-number {
+    width: 1.5rem;
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-muted);
+  }
+
+  .hscroll-route-hint {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    font-weight: 600;
+    color: var(--color-accent-text);
+  }
+
+  /* Compact card: the icon well on the left; number, title and text on the
+     right (the head row is dissolved into the card grid). */
+  .service-slide {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr; /* the icon spanning both rows must not stretch the number row */
+    column-gap: 1rem;
+    align-items: start;
+    padding: 1.25rem;
+  }
+
+  .service-slide-head {
+    display: contents;
+  }
+
+  .service-slide-head .icon-well {
+    grid-row: span 2;
+  }
+
+  .service-slide-text {
+    margin-top: 0.25rem;
+  }
+
+  .service-slide-number {
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--color-muted);
+    transition: color 400ms ease-out;
+  }
+
+  .service-slide.is-lit .service-slide-number {
+    color: var(--color-accent-text);
+  }
+
+  /* Tablet (sm) */
+  @media (min-width: 640px) {
+    .hscroll {
+      --hscroll-edge: max(2rem, calc((100vw - 100rem) / 2 + 2rem));
+      --hscroll-gap: 1.25rem;
+    }
+
+    .hscroll-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Desktop (lg) */
+  @media (min-width: 1024px) {
+    .hscroll {
+      --hscroll-edge: max(3rem, calc((100vw - 100rem) / 2 + 3rem));
+      --hscroll-gap: 3rem;
+      --hscroll-space: min(1.5rem, 2.5svh); /* tighter on short screens */
+      --hscroll-peek: 7rem; /* how much of the first card shows at the start */
+      --hscroll-card: 26rem;
+    }
+
+    .hscroll-gallery {
+      margin-top: 3rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    /* A landscape tile: icon and number in one row, then title and text. */
+    .service-slide {
+      display: block;
+      padding: var(--hscroll-space) 1.75rem;
+    }
+
+    .service-slide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .service-slide-body {
+      margin-top: calc(var(--hscroll-space) * 0.8);
+    }
+
+    .service-slide-title {
+      font-size: 1.5rem;
+      line-height: 1.3;
+    }
+
+    .service-slide-text {
+      margin-top: 0.5rem;
+    }
+
+    .service-slide-number {
+      font-size: 2.25rem;
+    }
+  }
+
+  /* Desktop (lg) with motion: one wide wall behind a fixed window. */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+    /* While pinned it fills the screen below the header. It is its own GPU
+       layer, so moving it does not redraw the section. */
+    .hscroll {
+      display: flex;
+      height: calc(100svh - var(--header-height));
+      flex-direction: column;
+      gap: 1rem;
+      padding-block: 1rem;
+      will-change: transform;
+    }
+
+    .hscroll-viewport {
+      position: relative;
+      flex: 1;
+      overflow: clip;
+      padding-inline: 0;
+    }
+
+    /* Top and bottom of the frame: a raised rail with a fine groove along
+       it, screwed on at both ends. */
+    .hscroll-rail {
+      position: relative;
+      display: block;
+      height: 1.5rem;
+      flex-shrink: 0;
+      margin-inline: var(--hscroll-edge);
+      border-radius: 9999px;
+      background-image:
+        linear-gradient(var(--color-shadow-dark), var(--color-shadow-dark)),
+        linear-gradient(var(--color-shadow-light), var(--color-shadow-light));
+      background-position: center calc(50% - 0.5px), center calc(50% + 0.5px);
+      background-size: calc(100% - 4rem) 1px;
+      background-repeat: no-repeat;
+    }
+
+    /* Viewfinder corners at the edges of the content. They stand still
+       above the moving wall. */
+    .hscroll-corners {
+      --corner: 1.75rem;
+      --corner-line: 2px;
+      --corner-color: linear-gradient(var(--color-accent), var(--color-accent));
+      position: absolute;
+      inset: 0.75rem var(--hscroll-edge);
+      display: block;
+      pointer-events: none;
+      background-image:
+        var(--corner-color), var(--corner-color), var(--corner-color), var(--corner-color),
+        var(--corner-color), var(--corner-color), var(--corner-color), var(--corner-color);
+      background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+      background-size:
+        var(--corner) var(--corner-line), var(--corner-line) var(--corner),
+        var(--corner) var(--corner-line), var(--corner-line) var(--corner),
+        var(--corner) var(--corner-line), var(--corner-line) var(--corner),
+        var(--corner) var(--corner-line), var(--corner-line) var(--corner);
+      background-repeat: no-repeat;
+    }
+
+    /* The wall: pinstripe grooves and a soft lamp glow at the top of every
+       screen width. Painted once; only its transform changes. */
+    .hscroll-scene {
+      --stripe-gap: 2.5rem;
+      display: flex;
+      width: max-content;
+      height: 100%;
+      align-items: center;
+      padding-inline: var(--hscroll-edge);
+      background-image:
+        radial-gradient(
+          ellipse 28rem 16rem at 50% 0,
+          color-mix(in oklch, var(--color-accent) 14%, transparent),
+          transparent 70%
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent 0 calc(var(--stripe-gap) - 2px),
+          color-mix(in oklch, var(--color-shadow-dark) 45%, transparent) calc(var(--stripe-gap) - 2px)
+            calc(var(--stripe-gap) - 1px),
+          color-mix(in oklch, var(--color-shadow-light) 45%, transparent) calc(var(--stripe-gap) - 1px)
+            var(--stripe-gap)
+        );
+      background-size: 100vw 100%, auto;
+      background-repeat: repeat-x, repeat;
+      will-change: transform;
+    }
+
+    /* The first screen: the section intro, with the first card peeking in
+       at the right edge. */
+    .hscroll-intro {
+      width: calc(100vw - var(--hscroll-edge) - var(--hscroll-peek));
+      flex-shrink: 0;
+      padding-right: var(--hscroll-gap);
+    }
+
+    /* Hung on the wall two high, so the pan is half as long. The rows stay
+       straight, so the pan only moves sideways. */
+    .hscroll-gallery {
+      grid-template-rows: repeat(2, auto);
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: var(--hscroll-card);
+      gap: var(--hscroll-space) var(--hscroll-gap);
+      margin-top: 0;
+    }
+
+    .service-slide .icon path {
+      stroke-dasharray: 1;
+    }
+  }
+
+  /* Wide desktop (xl) with motion: the claim route fills the right of the intro. */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1280px) {
+    .hscroll-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 26rem;
+      align-items: center;
+      gap: 4rem;
+    }
+
+    .hscroll-route {
+      display: block;
+      padding: 2rem;
+      border-radius: var(--radius-3xl);
+    }
+  }
+}

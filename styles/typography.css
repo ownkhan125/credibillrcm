@@ -68,7 +68,9 @@
   /* The section label on a small raised plate, held by two brass screws in
      the theme gold (one at each end, cross slots turned differently).
      Used by <Eyebrow />. The depth comes from .neu-raised-sm; the screws are
-     gradients only, so they look the same on light and dark panels. */
+     gradients only, so they look the same on light and dark panels.
+     The services frame rails (.hscroll-rail, styles/hscroll.css) use the
+     same screws. */
   .eyebrow-plate {
     position: relative;
     width: fit-content;
@@ -80,7 +82,9 @@
   /* Screw head: lit from the top left, darker brass at the rim, with a
      Phillips cross (two slots, 90deg apart). */
   .eyebrow-plate::before,
-  .eyebrow-plate::after {
+  .eyebrow-plate::after,
+  .hscroll-rail::before,
+  .hscroll-rail::after {
     --screw-slot-color: color-mix(in oklch, var(--color-accent) 40%, var(--color-black));
     content: "";
     position: absolute;
@@ -109,12 +113,14 @@
     translate: 0 -50%;
   }
 
-  .eyebrow-plate::before {
+  .eyebrow-plate::before,
+  .hscroll-rail::before {
     --screw-slot: 20deg;
     left: 0.875rem;
   }
 
-  .eyebrow-plate::after {
+  .eyebrow-plate::after,
+  .hscroll-rail::after {
     --screw-slot: 70deg;
     right: 0.875rem;
   }

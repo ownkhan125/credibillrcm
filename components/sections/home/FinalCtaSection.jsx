@@ -9,7 +9,7 @@ export default function FinalCtaSection() {
     <Panel id="get-started">
       <Container>
         <Card className="flex flex-col items-center px-6 py-14 text-center sm:px-12 lg:py-20" data-build="card">
-          <h2 className="heading-2 max-w-4xl" data-build="text">
+          <h2 className="heading-2 max-w-4xl" data-build="spotlight">
             You take care of your patients. <span className="heading-accent">Let us take care of the claims.</span>
           </h2>
           <Text size="lg" className="mt-6 max-w-2xl" data-build="text">

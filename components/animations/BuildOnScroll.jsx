@@ -8,8 +8,11 @@ import { cn } from "@/lib/cn";
   Builds its children that carry a data-build attribute, each one on its own
   when it scrolls into view. Sections only mark elements:
     data-build="text"   text is brushed in line by line, left to right
+    data-build="spotlight"  headings: a soft light sweeps across each line,
+                        left to right, and the dim text behind it lights up.
+                        It follows the scroll both ways (with `priority`,
+                        for the first screen, it plays once on load)
     data-build="card"   a card fades in and rises into place
-    data-build="line"   a line is drawn from left to right
     data-build="draw"   an SVG path (pathLength="1") draws its own stroke
     data-build="icon"   an <Icon> draws its strokes one after another
     data-build="fill"   small parts (pills, buttons, icons) slide in
@@ -29,13 +32,19 @@ const FINISH = "top 70%"; // a fast scroller never sees half-built parts
 const DURATION = 0.5;
 const STAGGER = 0.05;
 
+// Spotlight: scrubbed from START to SPOT_END. Each line takes one unit of
+// the timeline and the next starts SPOT_STEP later, so lines overlap a little.
+// On the first screen (priority) a line takes SPOT_PLAY_SECONDS.
+const SPOT_END = "top 60%";
+const SPOT_STEP = 0.7;
+const SPOT_PLAY_SECONDS = 1.4;
+
 const TEXT_HIDDEN = "inset(-0.3em 100% -0.3em -0.15em)";
 const TEXT_SHOWN = "inset(-0.3em -0.15em -0.3em -0.15em)";
 
 // "from" matches the CSS "before" look in styles/animations.css.
 const OTHER_BUILDS = {
   card: { from: { opacity: 0, y: 32 }, to: { opacity: 1, y: 0, duration: DURATION, ease: "power3.out" } },
-  line: { from: { scaleX: 0 }, to: { scaleX: 1, duration: 0.8, ease: "power2.inOut" } },
   fill: { from: { opacity: 0, y: 14 }, to: { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" } },
   draw: { from: { strokeDashoffset: 1 }, to: { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" } },
   icon: {
@@ -45,6 +54,14 @@ const OTHER_BUILDS = {
   },
   pop: { from: { opacity: 0, scale: 0.6 }, to: { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" } },
 };
+
+// Every BuildOnScroll asks for a refresh after it builds; they are merged
+// into one, so the page is measured once and not once per section.
+let refreshCall;
+function queueRefresh() {
+  refreshCall?.kill();
+  refreshCall = gsap.delayedCall(0.2, () => ScrollTrigger.refresh());
+}
 
 // Starts a paused tween once (end, then start) without events, so GSAP reads
 // and parses the element now, in idle time, not later while the page scrolls.
@@ -56,7 +73,6 @@ function buildText(el, state) {
   let anim;
   SplitText.create(el, {
     type: "lines",
-    linesClass: "build-line",
     autoSplit: true,
     onSplit(self) {
       gsap.set(el, { clipPath: "none" });
@@ -95,6 +111,62 @@ function buildOther(el, type) {
   return () => anim;
 }
 
+// Spotlight sweep on a heading. The line mask (styles/animations.css) is
+// 250% wide: at 100% only its dim end covers the line, at 0% only its lit
+// end, so its soft edge (the light front) crosses the line from -25% to 125%
+// of the line width. A glow behind the text follows that front.
+function buildSpotlight(el, priority, cleanups) {
+  let glows = [];
+  SplitText.create(el, {
+    type: "lines",
+    linesClass: "spotlight-line",
+    autoSplit: true,
+    onSplit(self) {
+      glows.forEach((glow) => glow.remove());
+      el.dataset.split = "";
+      const centered = getComputedStyle(el).textAlign === "center";
+      gsap.set(self.lines, { width: "fit-content", marginInline: centered ? "auto" : 0 });
+
+      // While the sweep runs, each line gets its own GPU layer, so redrawing
+      // its mask does not redraw the whole section.
+      const layer = (on) => gsap.set(self.lines, { willChange: on ? "transform" : "auto" });
+      const timeline = gsap.timeline({
+        defaults: { ease: priority ? "power1.inOut" : "none", duration: 1 },
+        scrollTrigger: priority
+          ? { trigger: el, start: START }
+          : { trigger: el, start: START, end: SPOT_END, scrub: true, onToggle: (self) => layer(self.isActive) },
+      });
+      glows = self.lines.map((line, index) => {
+        const glow = document.createElement("span");
+        glow.className = "spotlight-glow";
+        glow.setAttribute("aria-hidden", "true");
+        el.append(glow);
+        const width = line.offsetWidth;
+        const half = glow.offsetWidth / 2;
+        const at = index * SPOT_STEP;
+        gsap.set(glow, { y: line.offsetTop + line.offsetHeight / 2 - glow.offsetHeight / 2 });
+        timeline
+          .fromTo(line, { maskPosition: "100% 0%" }, { maskPosition: "0% 0%" }, at)
+          .fromTo(
+            glow,
+            { x: line.offsetLeft - width * 0.25 - half },
+            { x: line.offsetLeft + width * 1.25 - half },
+            at,
+          )
+          .fromTo(glow, { opacity: 0 }, { opacity: 1, duration: 0.2 }, at)
+          .to(glow, { opacity: 0, duration: 0.25 }, at + 0.75);
+        return glow;
+      });
+      if (priority) timeline.timeScale(1 / SPOT_PLAY_SECONDS);
+      return timeline;
+    },
+  });
+  cleanups.push(() => {
+    glows.forEach((glow) => glow.remove());
+    delete el.dataset.split;
+  });
+}
+
 // Parts that enter in the same frame start one after another.
 function createStarter() {
   let queue = [];
@@ -126,11 +198,16 @@ export default function BuildOnScroll({ priority = false, className, children })
     mm.add(MOTION_OK, (context) => {
       const schedule = priority ? whenFontsReady : whenIdle;
       const start = createStarter();
+      const cleanups = [];
       const cancel = schedule(() => {
         context.add(() => {
           root.current.querySelectorAll("[data-build]").forEach((el) => {
-            const state = { started: false, done: false };
             const type = el.dataset.build;
+            if (type === "spotlight") {
+              buildSpotlight(el, priority, cleanups);
+              return;
+            }
+            const state = { started: false, done: false };
             const getAnim = type === "text" ? buildText(el, state) : buildOther(el, type);
             if (!getAnim) return;
 
@@ -153,10 +230,13 @@ export default function BuildOnScroll({ priority = false, className, children })
               },
             });
           });
-          ScrollTrigger.refresh();
+          queueRefresh();
         });
       });
-      return cancel;
+      return () => {
+        cancel();
+        cleanups.forEach((cleanup) => cleanup());
+      };
     });
   }, { scope: root });
 

@@ -1,18 +1,26 @@
 "use client";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { gsap, ScrollSmoother } from "@/lib/gsap";
 
 /*
   Switches the endless CSS animations of the wall trim (styles/wall.css) on
   and off, so they never compete with scrolling:
   - data-awake on a .panel or the footer while it is on screen;
-  - data-scrolling on <html> while the page scrolls.
+  - data-scrolling on <html> while the page scrolls, including the glide of
+    the smooth scroll after the wheel stops.
   The CSS only runs the lights in an awake panel when the page is not
   scrolling. Renders nothing. Placed once in app/layout.js.
 
   Usage: <AmbientMotion />
 */
 const SCROLL_IDLE_MS = 150;
+
+// True while ScrollSmoother is still gliding toward the scroll position.
+function isGliding() {
+  const smoother = ScrollSmoother.get();
+  return Boolean(smoother) && Math.abs(gsap.getProperty(smoother.content(), "y") + window.scrollY) > 1;
+}
 
 export default function AmbientMotion() {
   const pathname = usePathname();
@@ -25,10 +33,14 @@ export default function AmbientMotion() {
 
     const root = document.documentElement;
     let scrollTimer;
+    const settle = () => {
+      if (isGliding()) scrollTimer = window.setTimeout(settle, SCROLL_IDLE_MS);
+      else root.removeAttribute("data-scrolling");
+    };
     const onScroll = () => {
-      root.setAttribute("data-scrolling", "");
+      if (!root.hasAttribute("data-scrolling")) root.setAttribute("data-scrolling", "");
       window.clearTimeout(scrollTimer);
-      scrollTimer = window.setTimeout(() => root.removeAttribute("data-scrolling"), SCROLL_IDLE_MS);
+      scrollTimer = window.setTimeout(settle, SCROLL_IDLE_MS);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
 

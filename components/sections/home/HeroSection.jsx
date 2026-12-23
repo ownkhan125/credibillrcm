@@ -15,7 +15,7 @@ export default function HeroSection() {
       <Container className="grid items-center gap-12 xl:grid-cols-[1.05fr_1fr] xl:gap-20">
         <div>
           <Eyebrow data-build="fill">Physician-founded medical billing</Eyebrow>
-          <h1 className="heading-1 mt-5" data-build="text">
+          <h1 className="heading-1 mt-5" data-build="spotlight">
             Medical billing <span className="heading-accent">built by a doctor,</span> for doctors.
           </h1>
           <Text size="lg" className="mt-6 max-w-2xl" data-build="text">

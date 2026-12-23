@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
   path with pathLength="1", so it can draw itself (styles/icons.css).
   Names:
     UI:        "check", "phone", "mail", "play", "arrow-right",
-               "chevron-down", "menu", "close", "map-pin", "clock", "shield"
+               "chevron-down", "menu", "close", "map-pin", "clock"
     Services:  "receipt", "code", "shield-check", "trending-up", "id-card",
                "user-check", "bar-chart", "headset"
     Reasons:   "stethoscope", "message", "route", "tag"
@@ -37,7 +37,6 @@ const paths = {
   close: ["M18 6 6 18M6 6l12 12"],
   "map-pin": ["M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z", "M9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0"],
   clock: ["M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0", "M12 7v5l3 2"],
-  shield: ["M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"],
 
   receipt: ["M5 3h14v18l-2.5-1.5L14 21l-2-1.5-2 1.5-2.5-1.5L5 21Z", "M9 8h6", "M9 12h6", "M9 16h3"],
   code: ["m16 18 6-6-6-6", "m8 6-6 6 6 6", "m14 4-4 16"],

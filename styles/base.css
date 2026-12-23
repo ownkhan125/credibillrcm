@@ -2,6 +2,14 @@
   Plain HTML element styles: page background, body text and heading font.
 */
 @layer base {
+  /* The page never scrolls sideways: anything that pokes out on the right
+     (a glow, a moving layer) is cut off. clip, unlike hidden, does not make
+     a scroll box, so pins and the smooth scroll are not affected. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);

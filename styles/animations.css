@@ -108,14 +108,49 @@
       clip-path: inset(0 100% 0 0);
     }
 
+    /* Spotlight headings: dim until split, then each line is masked (dim on
+       the right, lit on the left) and the mask slides as the light passes.
+       repeat-y and no-clip keep ascenders and descenders visible. */
+    /* The glow travels past the end of each line: keep it inside the
+       heading so it never widens the page. */
+    .build-root [data-build="spotlight"] {
+      position: relative;
+      isolation: isolate;
+      overflow-x: clip;
+    }
+
+    .build-root [data-build="spotlight"]:not([data-split]) {
+      opacity: 0.2;
+    }
+
+    .spotlight-line {
+      mask-image: linear-gradient(
+        90deg,
+        var(--color-black) 40%,
+        color-mix(in oklch, var(--color-black) 20%, transparent) 60%
+      );
+      mask-size: 250% 100%;
+      mask-repeat: repeat-y;
+      mask-clip: no-clip;
+      mask-position: 100% 0%;
+    }
+
+    /* The light itself: a soft gold glow behind the line, moved with transform. */
+    .spotlight-glow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      width: 5em;
+      height: 1.6em;
+      background-image: radial-gradient(closest-side, color-mix(in oklch, var(--color-accent) 45%, transparent), transparent);
+      opacity: 0;
+      pointer-events: none;
+    }
+
     .build-root [data-build="card"]:not([data-built]) {
       opacity: 0;
       transform: translateY(32px);
-    }
-
-    .build-root [data-build="line"]:not([data-built]) {
-      transform: scaleX(0);
-      transform-origin: 0 50%;
     }
 
     .build-root [data-build="draw"]:not([data-built]) {

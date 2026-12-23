@@ -8,7 +8,7 @@ import Icon from "@/components/ui/Icon";
 export default function ProblemCard({ title, impact, fix, className }) {
   return (
     <Card className={className} data-build="card">
-      <h3 className="heading-4" data-build="text">{title}</h3>
+      <h3 className="heading-4" data-build="spotlight">{title}</h3>
       <p className="problem-impact neu-inset-sm mt-5" data-build="fill">
         <span className="problem-impact-label">Impact:</span> {impact}
       </p>

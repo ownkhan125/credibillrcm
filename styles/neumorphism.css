@@ -39,4 +39,24 @@
       inset var(--neu-distance) var(--neu-distance) var(--neu-blur) var(--color-shadow-dark),
       inset calc(var(--neu-distance) * -1) calc(var(--neu-distance) * -1) var(--neu-blur) var(--color-shadow-light);
   }
+
+  /* A surface that switches between raised and pressed in (add .is-pressed).
+     Both states list the same four shadows (outer ones, then inset ones) and
+     the unused pair is zero, so the switch can animate instead of jumping. */
+  .neu-press {
+    background-color: var(--color-surface);
+    box-shadow:
+      var(--neu-distance) var(--neu-distance) var(--neu-blur) var(--color-shadow-dark),
+      calc(var(--neu-distance) * -1) calc(var(--neu-distance) * -1) var(--neu-blur) var(--color-shadow-light),
+      inset 0 0 0 transparent,
+      inset 0 0 0 transparent;
+  }
+
+  .neu-press.is-pressed {
+    box-shadow:
+      0 0 0 transparent,
+      0 0 0 transparent,
+      inset var(--neu-distance) var(--neu-distance) var(--neu-blur) var(--color-shadow-dark),
+      inset calc(var(--neu-distance) * -1) calc(var(--neu-distance) * -1) var(--neu-blur) var(--color-shadow-light);
+  }
 }

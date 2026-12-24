@@ -1,9 +1,9 @@
 "use client";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@/lib/cn";
 import Icon from "@/components/ui/Icon";
-import { queueRefresh } from "@/lib/gsap";
+import { refreshBelow } from "@/lib/gsap";
 
 /*
   One question of an accordion (FAQ), from styles/accordion.css.
@@ -19,12 +19,15 @@ const OPEN_TRANSITION = { duration: 0.35, ease: [0.4, 0, 0.2, 1] };
 
 export default function AccordionItem({ question, className, children, ...props }) {
   const [open, setOpen] = useState(false);
+  const item = useRef(null);
+  // The page height changed: measure only the scroll triggers below again.
+  const measureBelow = () => refreshBelow(item.current);
   const id = useId();
   const buttonId = `${id}-button`;
   const panelId = `${id}-panel`;
 
   return (
-    <div className={cn("accordion-item", open ? "neu-inset" : "neu-raised", className)} {...props}>
+    <div ref={item} className={cn("accordion-item neu-press", open && "is-pressed", className)} {...props}>
       <h3>
         <button
           id={buttonId}
@@ -40,8 +43,7 @@ export default function AccordionItem({ question, className, children, ...props 
           </span>
         </button>
       </h3>
-      {/* The page height changed: measure the scroll triggers below again. */}
-      <AnimatePresence initial={false} onExitComplete={queueRefresh}>
+      <AnimatePresence initial={false} onExitComplete={measureBelow}>
         {open && (
           <motion.div
             id={panelId}
@@ -52,7 +54,7 @@ export default function AccordionItem({ question, className, children, ...props 
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={OPEN_TRANSITION}
-            onAnimationComplete={queueRefresh}
+            onAnimationComplete={measureBelow}
           >
             <p className="body-text accordion-answer">{children}</p>
           </motion.div>

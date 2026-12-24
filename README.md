@@ -28,7 +28,7 @@ Fonts are loaded with `next/font` in `app/layout.js`.
 The whole site uses a soft neumorphic style. Preview every piece at `/style-guide`.
 
 - Page and cards share **one** color (`surface`). Depth comes only from two shadows: a dark one bottom-right and a light one top-left.
-- Use the classes in `styles/neumorphism.css` for depth: `.neu-raised-sm`, `.neu-raised`, `.neu-raised-lg` (pop out) and `.neu-inset-sm`, `.neu-inset` (pressed in). Never write a neumorphic `box-shadow` by hand, and never use Tailwind `shadow-*` classes.
+- Use the classes in `styles/neumorphism.css` for depth: `.neu-raised-sm`, `.neu-raised`, `.neu-raised-lg` (pop out), `.neu-inset-sm`, `.neu-inset` (pressed in) and `.neu-press` (+ `.is-pressed`) for a surface that animates between raised and pressed in (the FAQ accordion). Never write a neumorphic `box-shadow` by hand, and never use Tailwind `shadow-*` classes.
 - Shadow colors are roles (`--color-shadow-dark`, `--color-shadow-light`) and distances are tokens (`--neu-distance*`, `--neu-blur*`) in `styles/theme.css`.
 - Buttons are filled (green or gold) with a soft shadow. They lift on hover and press in when clicked.
 - Inputs are pressed in (`neu-inset-sm`). Cards are raised; use `<Card interactive>` for linked cards.
@@ -508,7 +508,7 @@ All design values live in **one file**: `styles/theme.css`. Every token automati
 | Secrets and operating limits | `.env`, read by one helper in `lib/` |
 | Fields a form may send, field limits | `lib/formFields.js` |
 | Outside services the browser may load | `next.config.mjs` |
-| GSAP setup, motion check, header height, page re-measure (`queueRefresh`) | `lib/gsap.js` |
+| GSAP setup, motion check, header height, page re-measure (`queueRefresh`, or `refreshBelow` after an accordion) | `lib/gsap.js` |
 
 ### .env: only what really changes per environment
 

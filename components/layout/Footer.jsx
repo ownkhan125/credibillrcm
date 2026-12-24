@@ -115,7 +115,6 @@ export default function Footer() {
           <div className="footer-bottom mt-16 flex flex-col gap-4 pt-8 md:flex-row md:items-center md:justify-between">
             <p className="small-text">© 2026 Credibill RCM LLC. Medical billing, A/R recovery and revenue analytics.</p>
             <div className="flex flex-wrap gap-6">
-              <Link href="/contact" className="footer-link">Privacy &amp; HIPAA</Link>
               <Link href="/contact" className="footer-link">Contact</Link>
               <Link href="/audit" className="footer-link">Request Audit</Link>
             </div>

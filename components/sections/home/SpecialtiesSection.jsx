@@ -17,7 +17,7 @@ export default function SpecialtiesSection() {
             text="We bring particular depth to psychiatry, behavioral health and dermatology, and we support independent practices across primary care and other specialties."
           />
           <div data-build="fill">
-            <Button href="/services">Find Your Specialty</Button>
+            <Button href="/specialties">Find Your Specialty</Button>
           </div>
         </div>
 

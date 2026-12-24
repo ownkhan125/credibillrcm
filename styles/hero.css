@@ -1,5 +1,6 @@
 /*
-  Home hero background. Used by HeroSection with <PointerParallax />.
+  Hero background. Used by HeroBackdrop (home HeroSection and PageHero, the
+  first section of every inner page).
   Layers, back to front:
   1. warm and cool color wash (sunlit corner, green shade)
   2. pinstripe wallpaper with lights that run down the stripes now and then
@@ -15,6 +16,25 @@
     position: relative;
     isolation: isolate;
     overflow: clip;
+  }
+
+  /* Inner page hero: one column of text, kept clear of the ring. */
+  .page-hero {
+    padding-block: 5rem 7.5rem;
+  }
+
+  /* The pulse runs along the bottom edge, under the content, not through it. */
+  .page-hero .hero-pulse {
+    bottom: 2.5rem;
+  }
+
+  /* On phones and tablets only a sliver of the ring would show: hide it. */
+  .page-hero .hero-ring {
+    display: none;
+  }
+
+  .page-hero-content {
+    max-width: 46rem;
   }
 
   .hero-backdrop {
@@ -220,6 +240,18 @@
 
   /* Desktop (lg): the big ring only where it stays clear of the text. */
   @media (min-width: 1024px) {
+    .page-hero {
+      padding-block: 7rem 9rem;
+    }
+
+    .page-hero .hero-ring {
+      display: block;
+    }
+
+    .page-hero-content {
+      max-width: 42rem;
+    }
+
     .hero-ring {
       top: -8rem;
       right: -10rem;
@@ -230,6 +262,10 @@
 
   /* Desktop (xl) */
   @media (min-width: 1280px) {
+    .page-hero-content {
+      max-width: 50rem;
+    }
+
     .hero-ring {
       right: -6rem;
       --ring-band: 4.5rem;

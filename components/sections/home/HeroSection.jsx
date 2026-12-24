@@ -5,9 +5,9 @@ import Card from "@/components/ui/Card";
 import Pill from "@/components/ui/Pill";
 import Text from "@/components/ui/Text";
 import Eyebrow from "@/components/ui/Eyebrow";
+import Avatar from "@/components/ui/Avatar";
 import VideoEmbed from "@/components/ui/VideoEmbed";
-import PointerParallax from "@/components/animations/PointerParallax";
-import StripeGlints from "@/components/animations/StripeGlints";
+import HeroBackdrop from "@/components/ui/HeroBackdrop";
 
 export default function HeroSection() {
   return (
@@ -45,9 +45,7 @@ export default function HeroSection() {
               payment at the same time.”
             </blockquote>
             <div className="mt-6 flex items-center gap-4">
-              <div className="icon-well neu-inset-sm" data-build="pop">
-                <span className="icon-well-number">HM</span>
-              </div>
+              <Avatar src="/images/team/huzzaifa-mohammad.jpg" data-build="pop" />
               <div data-build="fill">
                 <p className="heading-5">Dr. Huzzaifa Mohammad</p>
                 <Text size="sm">Founder and CEO</Text>
@@ -58,36 +56,7 @@ export default function HeroSection() {
       </Container>
 
       {/* Background layers that drift with the mouse (styles/hero.css). */}
-      <PointerParallax className="hero-backdrop">
-        <div className="hero-layer hero-fade hero-wash" data-depth="3" />
-        <div className="hero-layer hero-fade hero-wall" data-depth="6" />
-        <StripeGlints className="hero-layer" data-depth="6" />
-        <div className="hero-layer hero-sun" data-depth="10" />
-        <div className="hero-layer" data-depth="16">
-          <div className="hero-ring neu-raised-lg" data-build="fill">
-            <span className="hero-ring-ticks" />
-            <div className="hero-ring-core neu-inset">
-              <div className="hero-ring-hands">
-                <span className="hero-ring-hand hero-ring-hand-hour" />
-                <span className="hero-ring-hand hero-ring-hand-minute" />
-                <span className="hero-ring-hand hero-ring-hand-second" />
-                <span className="hero-ring-pin" />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="hero-layer" data-depth="22">
-          <svg className="hero-pulse" viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <path
-              className="hero-pulse-path"
-              d="M0 70 H430 l22 -8 l16 8 h22 l12 24 l18 -82 l20 96 l14 -38 h28 l20 -12 l20 12 H1200"
-              pathLength="1"
-              vectorEffect="non-scaling-stroke"
-              data-build="draw"
-            />
-          </svg>
-        </div>
-      </PointerParallax>
+      <HeroBackdrop />
     </Panel>
   );
 }

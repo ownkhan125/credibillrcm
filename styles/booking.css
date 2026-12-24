@@ -1,0 +1,107 @@
+/*
+  Booking popup with the GoHighLevel calendar. Used by <BookingButton />.
+  A raised panel over a see-through dark backdrop (no blur, so it stays
+  cheap to draw); the calendar sits in a pressed-in box.
+  Mobile styles first. Bigger screens are at the bottom of the file.
+*/
+@layer components {
+  .booking-dialog {
+    width: calc(100% - 1.5rem);
+    max-width: 58rem;
+    max-height: calc(100dvh - 1.5rem);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-3xl);
+    background: var(--color-surface);
+    color: var(--color-foreground);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .booking-dialog::backdrop {
+    background: color-mix(in oklab, var(--color-inverse) 70%, transparent);
+  }
+
+  /* The page behind an open popup does not scroll. */
+  .dialog-open {
+    overflow: hidden;
+  }
+
+  .booking-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.25rem;
+  }
+
+  .booking-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .booking-close {
+    display: flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    color: var(--color-heading);
+    cursor: pointer;
+  }
+
+  .booking-close:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+
+  .booking-frame-box {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+  }
+
+  .booking-frame-box.is-loading {
+    min-height: 32rem;
+  }
+
+  .booking-frame {
+    display: block;
+    width: 100%;
+    border: 0;
+  }
+
+  /* Without the sizing script the calendar gets a fixed height and scrolls. */
+  .booking-frame-fixed {
+    height: 44rem;
+  }
+
+  .booking-frame-message {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  /* Tablet (sm) */
+  @media (min-width: 640px) {
+    .booking-dialog {
+      width: calc(100% - 3rem);
+      max-height: calc(100dvh - 3rem);
+    }
+
+    .booking-panel {
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+  }
+}

@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { gsap, useGSAP, ScrollTrigger, SplitText, MOTION_OK } from "@/lib/gsap";
+import { gsap, useGSAP, ScrollTrigger, SplitText, MOTION_OK, queueRefresh } from "@/lib/gsap";
 import { whenIdle } from "@/lib/whenIdle";
 import { cn } from "@/lib/cn";
 
@@ -14,6 +14,8 @@ import { cn } from "@/lib/cn";
                         for the first screen, it plays once on load)
     data-build="card"   a card fades in and rises into place
     data-build="draw"   an SVG path (pathLength="1") draws its own stroke
+    data-build="bar"    a bar fill slides in from the left inside its
+                        clipped track (only transform, so it stays smooth)
     data-build="icon"   an <Icon> draws its strokes one after another
     data-build="fill"   small parts (pills, buttons, icons) slide in
     data-build="pop"    numbers pop up
@@ -31,6 +33,7 @@ const START = "top 95%";
 const FINISH = "top 70%"; // a fast scroller never sees half-built parts
 const DURATION = 0.5;
 const STAGGER = 0.05;
+const FAST_FINISH = 4; // time scale for parts that speed up at FINISH
 
 // Spotlight: scrubbed from START to SPOT_END. Each line takes one unit of
 // the timeline and the next starts SPOT_STEP later, so lines overlap a little.
@@ -46,6 +49,8 @@ const TEXT_SHOWN = "inset(-0.3em -0.15em -0.3em -0.15em)";
 const OTHER_BUILDS = {
   card: { from: { opacity: 0, y: 32 }, to: { opacity: 1, y: 0, duration: DURATION, ease: "power3.out" } },
   fill: { from: { opacity: 0, y: 14 }, to: { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" } },
+  // A bar that is still filling at FINISH speeds up instead of jumping, so it never jerks.
+  bar: { from: { x: 0, xPercent: -100 }, to: { x: 0, xPercent: 0, duration: 1, ease: "power2.out" }, finishFast: true },
   draw: { from: { strokeDashoffset: 1 }, to: { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" } },
   icon: {
     targets: (el) => el.querySelectorAll("path"),
@@ -54,14 +59,6 @@ const OTHER_BUILDS = {
   },
   pop: { from: { opacity: 0, scale: 0.6 }, to: { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" } },
 };
-
-// Every BuildOnScroll asks for a refresh after it builds; they are merged
-// into one, so the page is measured once and not once per section.
-let refreshCall;
-function queueRefresh() {
-  refreshCall?.kill();
-  refreshCall = gsap.delayedCall(0.2, () => ScrollTrigger.refresh());
-}
 
 // Starts a paused tween once (end, then start) without events, so GSAP reads
 // and parses the element now, in idle time, not later while the page scrolls.
@@ -233,11 +230,14 @@ export default function BuildOnScroll({ priority = false, className, children })
                 }),
               onLeave: (self) => {
                 state.done = true;
-                getAnim()?.progress(1);
+                const anim = getAnim();
+                if (state.started && OTHER_BUILDS[type]?.finishFast) anim?.timeScale(FAST_FINISH);
+                else anim?.progress(1);
                 self.kill();
               },
             });
           });
+          // Every BuildOnScroll asks; the calls merge into one page measure.
           queueRefresh();
         });
       });

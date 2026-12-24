@@ -158,6 +158,10 @@
       stroke-dashoffset: 1;
     }
 
+    .build-root [data-build="bar"]:not([data-built]) {
+      transform: translateX(-100%);
+    }
+
     .build-root [data-build="icon"]:not([data-built]) path {
       stroke-dasharray: 1;
       stroke-dashoffset: 1;

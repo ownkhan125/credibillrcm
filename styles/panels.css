@@ -11,6 +11,7 @@
     isolation: isolate;
     padding-block: 5rem;
     background-color: var(--color-surface);
+    scroll-margin-top: var(--header-height); /* in-page links stop below the fixed header */
     color: var(--color-foreground);
   }
 

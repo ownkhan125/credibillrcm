@@ -14,7 +14,7 @@ export default function SurfacesSection() {
           title="Raised and inset"
           text="Raised blocks pop out of the page; inset blocks are pressed in."
         />
-        <div className="mt-12 grid gap-8 md:grid-cols-3">
+        <div className="mt-12 grid gap-8 lg:grid-cols-3">
           <Card>
             <div className="icon-well neu-inset-sm">
               <Icon name="check" />

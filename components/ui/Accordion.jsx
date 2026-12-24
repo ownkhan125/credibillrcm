@@ -3,6 +3,7 @@ import { useId, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@/lib/cn";
 import Icon from "@/components/ui/Icon";
+import { queueRefresh } from "@/lib/gsap";
 
 /*
   One question of an accordion (FAQ), from styles/accordion.css.
@@ -39,7 +40,8 @@ export default function AccordionItem({ question, className, children, ...props 
           </span>
         </button>
       </h3>
-      <AnimatePresence initial={false}>
+      {/* The page height changed: measure the scroll triggers below again. */}
+      <AnimatePresence initial={false} onExitComplete={queueRefresh}>
         {open && (
           <motion.div
             id={panelId}
@@ -50,6 +52,7 @@ export default function AccordionItem({ question, className, children, ...props 
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={OPEN_TRANSITION}
+            onAnimationComplete={queueRefresh}
           >
             <p className="body-text accordion-answer">{children}</p>
           </motion.div>

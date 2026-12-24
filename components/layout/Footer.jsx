@@ -25,7 +25,7 @@ export default function Footer() {
           <Card variant="inset" className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between" data-build="card">
             <div>
               <p className="footer-heading" data-build="fill">CrediBill RCM Practice Guarantee:</p>
-              <p className="heading-5 mt-2" data-build="spotlight">1-Hour Response SLA · Signed BAA Prior to Data Access · Zero Contract Lock-in</p>
+              <p className="heading-5 mt-2" data-build="spotlight">1-Hour Response SLA · Signed BAA Prior to Data Access · Zero Contract <span className="whitespace-nowrap">Lock-in</span></p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Pill variant="raised" data-build="fill">All 50 States</Pill>
@@ -106,7 +106,7 @@ export default function Footer() {
                 </li>
                 <li className="footer-link flex gap-3">
                   <Icon name="clock" size={18} className="mt-0.5" />
-                  Hours: Mon–Fri, 8:00 AM – 6:00 PM CST
+                  Hours: Mon–Fri, 8:00 AM – 6:00 PM CST
                 </li>
               </ul>
             </div>

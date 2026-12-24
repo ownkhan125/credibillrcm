@@ -127,6 +127,18 @@ Keep this table up to date whenever files move.
 | I want to change... | Open this file |
 | --- | --- |
 | Text in a home page section | `components/sections/home/<Name>Section.jsx` |
+| Text on an inner page (Services, Specialties, How We Work, Weekly Reporting, About Us, FAQ, Contact, Free Audit) | `components/sections/<services \| specialties \| how-we-work \| weekly-reporting \| about \| faq \| contact \| audit>/<Name>Section.jsx`; order of sections in `app/<page>/page.js` |
+| Sample weekly report table, denial cause bars | text in `components/sections/weekly-reporting/SampleReportSection.jsx` and `RootCauseSection.jsx`; parts in `weekly-reporting/report/`; look in `styles/report.css` |
+| Team members (About Us) | text in `components/sections/about/TeamSection.jsx`; card in `about/team/TeamMemberCard.jsx`; photos in `public/images/team/` |
+| Round founder photo (home hero, About, Free Audit) | `components/ui/Avatar.jsx`; look in `styles/cards.css` |
+| Booking popup (GoHighLevel calendar) | button in `components/sections/contact/ContactHeroSection.jsx`; popup in `components/ui/BookingButton.jsx`; look in `styles/booking.css`; calendar link `BOOKING_CALENDAR_URL` in `.env` (read in `lib/settings.js`) |
+| Contact form "Send us a message" | `components/sections/contact/message/ContactForm.jsx` + the same fields in `lib/formFields.js` |
+| Messages in the corner after a form is sent (toasts) | text in the form file; look in `styles/toast.css`; parts in `components/layout/Toaster.jsx` + `lib/toast.js` |
+| Free audit form (fields, dropdown choices, messages) | `components/sections/audit/form/AuditForm.jsx` + the same fields in `lib/formFields.js` |
+| Page not found, page error, unexpected error | `app/not-found.js`, `app/error.js`, `app/global-error.js` |
+| Services page cards (deliverables, tags) | text in `components/sections/services/CapabilitiesSection.jsx`; card in `capabilities/ServiceDetailCard.jsx`; look in `styles/cards.css` |
+| Specialty search and filter (27 practices) | text in `components/sections/specialties/PracticesSection.jsx`; logic in `finder/SpecialtyFinder.jsx`; card in `finder/SpecialtyCard.jsx`; look in `styles/specialties.css` |
+| Numbered steps (Services and How We Work) | text in the section; parts in `components/ui/Timeline.jsx` + `TimelineStep.jsx`; look in `styles/timeline.css` |
 | Order of the home sections | `app/page.js` |
 | Brand colors, fonts, radius, shadows | `styles/theme.css` |
 | Heading / paragraph sizes | `styles/typography.css` |
@@ -140,7 +152,7 @@ Keep this table up to date whenever files move.
 | FAQ accordion look | `styles/accordion.css` |
 | Video poster and play button | `styles/media.css` |
 | Side rails, running lights, corner glow, footer ledge | `styles/wall.css` (turn off per section with `<Panel trim={false}>`) |
-| Hero background layers that follow the mouse | `components/sections/home/HeroSection.jsx` + `styles/hero.css` |
+| Hero background layers that follow the mouse (home and inner pages) | `components/ui/HeroBackdrop.jsx` + `styles/hero.css`; inner page hero text in `components/ui/PageHero.jsx` props |
 | Scroll animations (rise, paint, brush text) | `components/animations/` + "before" looks in `styles/animations.css` |
 | Form field look | `styles/forms.css` |
 | Preview of the whole theme | `app/style-guide/page.js` (open `/style-guide`) |
@@ -151,7 +163,7 @@ Keep this table up to date whenever files move.
 | Header links | `components/layout/NavLinks.jsx` |
 | Header top bar, mobile menu | `components/layout/Header.jsx` + `styles/navigation.css` |
 | Footer text and links | `components/layout/Footer.jsx` |
-| Where a form is sent, submit limits | `.env` |
+| Where a form is sent, submit limits | `.env` (read in `lib/formWebhooks.js` and `lib/settings.js`); the route is `app/api/forms/[form]/route.js` |
 | A new field in a form | the form + `lib/formFields.js` |
 | Allowed outside services, security headers | `next.config.mjs` |
 | Page title for Google (SEO) | `metadata` in the page file or `app/layout.js` |
@@ -246,8 +258,14 @@ export default function Button({ href, variant = "primary", size = "md", classNa
 | `Logo` | Company logo linking home. |
 | `AccordionItem` | FAQ question and answer (Motion), raised when closed, pressed in when open. |
 | `VideoEmbed` | YouTube poster + play button; the player loads only after a click. |
-| `PageHero` | First section of every inner page. |
-| Form parts | `FormField`, `FormSuccess`, `HoneypotField`. |
+| `PageHero` | First section of every inner page: eyebrow, title (spotlight once on load), text and buttons (children) on the animated `HeroBackdrop`. |
+| `HeroBackdrop` | Hero background that drifts with the mouse (wash, pinstripes with lights, sun, ring, pulse line). Used by the home hero and `PageHero`. |
+| `FeatureCard` | Raised card with an optional icon, title and text; `size="md \| sm"`. |
+| `CtaPanel` | Call-to-action section: centered card with title, text, buttons (children) and an optional `note`; `tone="light \| inverse"`. |
+| `Timeline`, `TimelineStep` | Numbered steps on a pressed-in track with a gold line that draws itself (down on phones, across from xl). |
+| Form parts | `FormField` (input, `as="textarea"`, `as="select"`; `required` adds a *), `FormSuccess` (title, text and buttons shown after sending), `HoneypotField` (hidden bot trap). Forms send with `sendForm()` from `lib/sendForm.js` and report with `toast.success()` / `toast.error()` from `lib/toast.js`. |
+| `BookingButton` | Button that opens the GoHighLevel booking calendar in a popup (`src`, `autoOpen`); shows a new-tab link and the phone number if the calendar does not load. |
+| `Avatar` | Round photo of a person in a raised ring, zoomed in on the face (`src`, `size="md \| lg"`). |
 
 ## 7. Static text
 
@@ -320,6 +338,11 @@ export default function Button({ href, variant = "primary", size = "md", classNa
 | `wall.css` | Wall trim of every section (side rails with running lights, corner glow) and the ledge above the footer |
 | `hscroll.css` | Services: compact cards on phones and tablets; on desktop the camera pan with the frame (screwed rails, viewfinder corners), the wide wall (pinstripes, lamp glow), intro with the claim route, cards hung two high in straight rows (a grid with reduced motion) |
 | `process.css` | "How we work" clock: dial, step numbers, hand, step cards |
+| `timeline.css` | Numbered steps on a track (`Timeline`): down on phones and tablets, in a row from xl |
+| `specialties.css` | Specialty finder: search field, filter buttons, practice cards grid |
+| `report.css` | Weekly Reporting: week summary, sample report table (cards on small screens), denial cause bars |
+| `booking.css` | Booking popup: dialog, backdrop, close button, calendar frame and its loading / fallback message |
+| `toast.css` | Messages in the corner after a form is sent |
 | `typography.css` | Heading and text classes |
 | `buttons.css` | Button base + variants + sizes |
 | `layout.css` | Container (max 1600px), logo, footer |
@@ -327,8 +350,8 @@ export default function Button({ href, variant = "primary", size = "md", classNa
 | `navigation.css` | Fixed header, top bar, menus, mobile menu |
 | `accordion.css` | FAQ accordion |
 | `media.css` | Video poster and player frame |
-| `hero.css` | Home hero background layers (color wash, pinstripe wall with running lights, sunlight beams, ring, pulse line) |
-| `forms.css` | Form fields, dialogs, toasts |
+| `hero.css` | Hero background layers (color wash, pinstripe wall with running lights, sunlight beams, ring, pulse line) and the inner page hero (`.page-hero`) |
+| `forms.css` | Form fields (inputs, selects), honeypot, success message |
 | `animations.css` | "Before" looks of animations (rise, paint, `data-build`), marquee |
 | `<section>.css` | The look of one big section (hero, pricing...) |
 
@@ -485,7 +508,7 @@ All design values live in **one file**: `styles/theme.css`. Every token automati
 | Secrets and operating limits | `.env`, read by one helper in `lib/` |
 | Fields a form may send, field limits | `lib/formFields.js` |
 | Outside services the browser may load | `next.config.mjs` |
-| GSAP setup, motion check, header height | `lib/gsap.js` |
+| GSAP setup, motion check, header height, page re-measure (`queueRefresh`) | `lib/gsap.js` |
 
 ### .env: only what really changes per environment
 
@@ -516,7 +539,12 @@ export const FORM_LIMITS = {
 
 | Variable | Default | What it does |
 | --- | --- | --- |
-| _(none yet)_ | | |
+| `AUDIT_FORM_WEBHOOK` | _(empty: not sent)_ | Where the Free Audit form is sent (CRM webhook URL). |
+| `CONTACT_FORM_WEBHOOK` | _(empty: not sent)_ | Where the Contact "Send us a message" form is sent (CRM webhook URL). |
+| `BOOKING_CALENDAR_URL` | _(empty: fallback shown)_ | GoHighLevel booking link (`https://api.leadconnectorhq.com/widget/booking/...`) shown in the "Book a 15-minute call" popup. Any other address is ignored. Rebuild after a change. |
+| `FORM_LIMIT_PER_VISITOR` | `5` | Forms one visitor (IP) may send per window. |
+| `FORM_LIMIT_PER_SITE` | `20` | Forms the whole site may send per window, so a fake IP cannot flood the CRM. |
+| `FORM_LIMIT_WINDOW_MINUTES` | `10` | Length of the limit window in minutes. |
 
 ## 13. Animations (GSAP)
 
@@ -586,6 +614,7 @@ A wrapper (for example `<BuildOnScroll>`) animates its children that carry a `da
 | --- | --- |
 | `card` | The card fades in and rises into place; cards that enter together build left to right |
 | `draw` | An SVG path with `pathLength="1"` draws its own stroke |
+| `bar` | A bar fill slides in from the left inside its clipped track (transform only); if it is still filling at `"top 70%"` it speeds up instead of jumping |
 | `fill` | Small parts (icons, buttons, rows) slide in |
 | `text` | Text is revealed line by line from behind a mask (paragraphs) |
 | `spotlight` | Headings: each line starts dim, a soft gold light sweeps across it left to right and lights it up. Follows the scroll both ways (the hero heading plays once on load) |
@@ -598,7 +627,7 @@ An element with `data-build` must be inside the wrapper, otherwise it stays hidd
 
 | Wrapper | What it does |
 | --- | --- |
-| `SmoothScroll` | ScrollSmoother around `<main>` and the footer (set in `app/layout.js`). `data-speed` on an element gives it soft parallax. |
+| `SmoothScroll` | ScrollSmoother around `<main>` and the footer (set in `app/layout.js`). `data-speed` on an element gives it soft parallax. Links to a part of the same page (`href="#audit-form"`) glide there and stop below the header. |
 | `SectionEntrance` | Scrubbed entrance of a whole section: `type="rise"` (starts smaller and lower, then settles), `"paint"` (a page-colored cover with a brush edge, `public/images/effects/brush-edge.svg`, slides off to the right) or `"none"`. Every section is its own GPU layer. Used by `Panel` and the footer. |
 | `BuildOnScroll` | Builds the `data-build` children. `priority` prepares it as soon as fonts are ready (first screen); otherwise it waits for `whenIdle()`. |
 | `PointerParallax` | Decorative background layers that drift with the mouse: `data-depth="24"` moves a layer up to 24px. Only with a mouse and motion on, only while on screen. |
@@ -614,7 +643,7 @@ An element with `data-build` must be inside the wrapper, otherwise it stays hidd
 - A part jumps to its finished look when its top passes `"top 70%"`, so a fast scroller never sees half-built text.
 - Scrubbed effects use `scrub: true` and end by `"top 60%"`. One exception: the services section (`HorizontalScroll`) is pinned and its camera pan and card reveals follow the scroll for the whole pin.
 - Each card builds on its own when it scrolls into view (a grid builds row by row).
-- Scroll first: content is shown by scrolling, not by clicks (no tabs, no sliders). One exception, asked for by the client: the "How we work" clock on the home page works as tabs (step numbers on the dial, Previous / Next, arrow keys). It uses CSS transitions, not GSAP or Motion.
+- Scroll first: content is shown by scrolling, not by clicks (no tabs, no sliders). One exception, asked for by the client: the "How we work" clock on the home page works as tabs (step numbers on the dial, Previous / Next, arrow keys). It uses CSS transitions, not GSAP or Motion. A second exception, also asked for by the client: the specialty finder on the Specialties page (search field and filter buttons, from the content document). After a change it calls `queueRefresh()`, so the cards that move into view build. A third: the GoHighLevel booking popup on the Contact page (it opens by itself on that page, like the reference site the client chose).
 
 **Smooth scroll and pins**
 
@@ -684,7 +713,7 @@ export const FORM_WEBHOOKS = {
 
 - `next.config.mjs` sends security headers on every page: Content Security Policy, Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy.
 - The Content Security Policy only allows this site plus the few outside services it uses. A new outside service (script, iframe, API) must be added there, or the browser blocks it. Each allowed service gets a short comment saying why.
-- Outside services allowed now: `www.youtube-nocookie.com` (video player iframe, `frame-src`) and `i.ytimg.com` (video thumbnails, `images.remotePatterns`).
+- Outside services allowed now: `www.youtube-nocookie.com` (video player iframe, `frame-src`), `i.ytimg.com` (video thumbnails, `images.remotePatterns`), `api.leadconnectorhq.com` (GoHighLevel booking calendar iframe, `frame-src`) and `link.msgsndr.com` (GoHighLevel `form_embed.js`, which sizes that iframe, `script-src`).
 
 ## 16. AI assistant setup
 

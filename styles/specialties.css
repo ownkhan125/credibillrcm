@@ -1,0 +1,113 @@
+/*
+  Specialty finder on the Specialties page: search field, filter buttons and
+  the grid of practice cards. Used by SpecialtyFinder and SpecialtyCard.
+  Mobile styles first. Bigger screens are at the bottom of the file.
+*/
+@layer components {
+  .specialty-finder-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .specialty-search {
+    width: 100%;
+  }
+
+  /* Filter button: raised, pressed in while it is the active filter. */
+  .filter-button {
+    padding: 0.625rem 1.125rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+    cursor: pointer;
+    transition-property: color;
+    transition-duration: 200ms;
+  }
+
+  .filter-button:hover {
+    color: var(--color-heading-accent);
+  }
+
+  .filter-button:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+
+  .filter-button-active {
+    color: var(--color-heading-accent);
+  }
+
+  .specialty-grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+
+  .specialty-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+  }
+
+  /* What the practice is known for, on a small pressed-in label. */
+  .specialty-card-tag {
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-heading-accent);
+  }
+
+  .specialty-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 1.25rem;
+    font-size: 0.875rem;
+  }
+
+  .specialty-card-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+
+  /* Tablet (sm) */
+  @media (min-width: 640px) {
+    .specialty-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .specialty-card {
+      padding: 1.5rem;
+    }
+  }
+
+  /* Desktop (lg) */
+  @media (min-width: 1024px) {
+    .specialty-search {
+      max-width: 28rem;
+    }
+
+    .specialty-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* Desktop (xl) */
+  @media (min-width: 1280px) {
+    .specialty-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}

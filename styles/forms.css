@@ -1,5 +1,5 @@
 /*
-  Form field styles. Used by <FormField />.
+  Form styles. Used by <FormField />, <HoneypotField />, <FormSuccess />.
   Inputs are pressed into the surface (inset); focus shows the ring.
 */
 @layer components {
@@ -53,5 +53,43 @@
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--color-danger);
+  }
+
+  .form-select-wrap {
+    position: relative;
+  }
+
+  .form-select {
+    appearance: none;
+    padding-right: 3rem;
+    cursor: pointer;
+  }
+
+  .form-select-icon {
+    position: absolute;
+    top: 50%;
+    right: 1.125rem;
+    display: flex;
+    color: var(--color-heading-accent);
+    pointer-events: none;
+    translate: 0 -50%;
+  }
+
+  /* Hidden from people, still in the form for bots. */
+  .honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form-success {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 2rem 1.5rem;
+    border-radius: var(--radius-2xl);
   }
 }

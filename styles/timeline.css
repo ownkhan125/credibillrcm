@@ -1,0 +1,108 @@
+/*
+  Numbered steps on a pressed-in track. Used by <Timeline /> and <TimelineStep />.
+  Phones and tablets: steps go down, the track runs along the numbers.
+  Desktop (xl): the steps in one row (--timeline-steps columns, set by
+  Timeline), the track runs across the numbers, from the first to the last.
+  Mobile styles first. Bigger screens are at the bottom of the file.
+*/
+@layer components {
+  .timeline {
+    --timeline-number: 3.5rem;
+    position: relative;
+  }
+
+  /* Centered on the numbers, from the first one to the last step. */
+  .timeline-track {
+    position: absolute;
+    top: calc(var(--timeline-number) / 2);
+    bottom: calc(var(--timeline-number) / 2);
+    left: calc(var(--timeline-number) / 2 - 4px);
+    width: 8px;
+    border-radius: 9999px;
+  }
+
+  .timeline-line {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .timeline-line path {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-linecap: round;
+    stroke-width: 3;
+  }
+
+  .timeline-line-across {
+    display: none;
+  }
+
+  .timeline-steps {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .timeline-step {
+    display: grid;
+    grid-template-columns: var(--timeline-number) 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  /* Raised above the track, so the line runs behind it. */
+  .timeline-number {
+    position: relative;
+    display: flex;
+    width: var(--timeline-number);
+    height: var(--timeline-number);
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-heading-accent);
+  }
+
+  .timeline-card {
+    height: 100%;
+  }
+
+  /* Desktop (xl) */
+  @media (min-width: 1280px) {
+    .timeline-track {
+      top: calc(var(--timeline-number) / 2 - 4px);
+      right: calc(50% / var(--timeline-steps));
+      bottom: auto;
+      left: calc(50% / var(--timeline-steps));
+      width: auto;
+      height: 8px;
+    }
+
+    .timeline-line-down {
+      display: none;
+    }
+
+    .timeline-line-across {
+      display: block;
+    }
+
+    .timeline-steps {
+      grid-template-columns: repeat(var(--timeline-steps), minmax(0, 1fr));
+    }
+
+    .timeline-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .timeline-card {
+      width: 100%;
+    }
+  }
+}

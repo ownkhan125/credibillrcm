@@ -34,12 +34,6 @@
     color: var(--color-heading-accent); /* green on light, gold on dark */
   }
 
-  .icon-well-number {
-    font-family: var(--font-display);
-    font-size: 1rem;
-    font-weight: 800;
-  }
-
   /* Small rounded label, raised or pressed in. */
   .pill {
     display: inline-flex;
@@ -112,8 +106,92 @@
     height: 1.75rem;
   }
 
+  /* Service on the Services page: a tall card, its link at the bottom. */
+  .service-detail {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .service-detail-deliverables {
+    padding: 1.25rem;
+    border-radius: var(--radius-2xl);
+  }
+
+  /* A line with a check mark in front (deliverables, lists of promises). */
+  .check-item {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-heading);
+  }
+
+  /* Initials badge in place of a photo (<Avatar />). */
+  .avatar {
+    display: flex;
+    width: 4.5rem;
+    height: 4.5rem;
+    flex-shrink: 0;
+    padding: 0.375rem;
+    border-radius: 9999px;
+  }
+
+  .avatar-core {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 9999px;
+  }
+
+  /* The photos are portraits: zoom in so the face fills the circle. */
+  .avatar-photo {
+    object-fit: cover;
+    object-position: 50% 15%;
+    transform: scale(1.7);
+    transform-origin: 50% 22%;
+  }
+
+  /* Team member portrait in a pressed-in frame. */
+  .team-photo {
+    position: relative;
+    display: block;
+    width: 6.5rem;
+    flex-shrink: 0;
+    aspect-ratio: 4 / 5;
+    padding: 0.375rem;
+    border-radius: var(--radius-2xl);
+  }
+
+  .team-photo-image {
+    padding: inherit;
+    border-radius: var(--radius-2xl);
+    object-fit: cover;
+    object-position: 50% 18%;
+  }
+
+  .avatar-lg {
+    width: 6rem;
+    height: 6rem;
+    padding: 0.5rem;
+  }
+
+
   /* Tablet (sm) */
   @media (min-width: 640px) {
+    .team-photo {
+      width: 8.5rem;
+    }
+
+    .service-detail {
+      padding: 2.5rem;
+    }
+
+    .service-detail-deliverables {
+      padding: 1.5rem 1.75rem;
+    }
+
     .service-number-featured {
       font-size: 5rem;
     }

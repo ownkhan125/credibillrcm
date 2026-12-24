@@ -8,14 +8,16 @@ const isDev = process.env.NODE_ENV !== "production";
 const contentSecurityPolicy = [
   "default-src 'self'",
   // Next.js adds small inline scripts; the dev server also needs eval.
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  // GoHighLevel: form_embed.js sizes the booking calendar iframe to its content.
+  `script-src 'self' 'unsafe-inline' https://link.msgsndr.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   // Fonts are self-hosted by next/font, so no outside font service is needed.
   "font-src 'self'",
   "img-src 'self' data: blob:",
   "connect-src 'self'",
   // Founder video on the home page: privacy-enhanced YouTube player, loaded only on click.
-  "frame-src https://www.youtube-nocookie.com",
+  // GoHighLevel (LeadConnector) booking calendar in the "Book a 15-minute call" popup.
+  "frame-src https://www.youtube-nocookie.com https://api.leadconnectorhq.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

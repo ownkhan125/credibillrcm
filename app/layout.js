@@ -1,6 +1,7 @@
 import { Inter, Sora } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import Toaster from "@/components/layout/Toaster";
 import SmoothScroll from "@/components/animations/SmoothScroll";
 import AmbientMotion from "@/components/animations/AmbientMotion";
 import "./globals.css";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }) {
           <main className="site-main">{children}</main>
           <Footer />
         </SmoothScroll>
+        <Toaster />
       </body>
     </html>
   );
